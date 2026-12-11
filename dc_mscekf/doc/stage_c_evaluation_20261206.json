@@ -1,0 +1,2986 @@
+{
+  "date": "2026-12-06",
+  "scope": "Evaluate the existing pure MSC stage C configuration; no tuning or estimator changes.",
+  "evaluation_completed": true,
+  "all_trials_pass_fully_visible_gate": false,
+  "conclusion": "C improves fully-visible bearing accuracy on both December 1 trials, but fails the November 30 RMSE gate; partial visibility and scale accuracy remain limited.",
+  "trial_order": [
+    "single_trial_2026-12-01-08-36-48_dataset",
+    "single_trial_2026-12-01-07-13-08_dataset",
+    "single_trial_2026-11-30-07-25-55_dataset"
+  ],
+  "gate_thresholds": {
+    "rmse_ratio_max": 1.05,
+    "p95_ratio_max": 1.1,
+    "validity_difference_min": 0
+  },
+  "method": {
+    "warmup_s": 1,
+    "tail_excluded": true,
+    "truth_nearest_max_error_s": 0.02,
+    "source": "native internal_bearing in camera optical coordinates",
+    "validity_denominator": "all native output ticks in each visibility group, including invalid outputs",
+    "deterministic_runs": 16,
+    "ros_publish_subscribe_runs": 10,
+    "ros_playback_rate": 1.0,
+    "ros_master_port": 11374,
+    "truth": "recorded Gazebo simulation; source and time basis recorded per trial"
+  },
+  "cpp_tests": {
+    "gtest-test_msc_geometry_v1": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    "gtest-test_msc_filter_v1": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0
+    },
+    "gtest-test_msc_kinematics_v1": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "deterministic": {
+    "single_trial_2026-12-01-08-36-48_dataset": {
+      "v1": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/v1",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+          "/home/holy/LosDreamer/src/dc_s2ekf_offline_v1/config/optimized_robust_20261201.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/v1",
+          "--version",
+          "v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "config_sha256": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "source_sha256": "2c476e7de4ffe3e155a7fe2bda03230c177afd862841eb23ce1ed08fa7600bbe",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1235,
+              "rmse": 1.677115324062393,
+              "mean": 0.5170072151835579,
+              "p95": 1.6733331382770085,
+              "maximum": 17.091726767071503,
+              "total": 1247,
+              "valid": 1235,
+              "valid_fraction": 0.9903769045709703
+            },
+            "fully_visible": {
+              "n": 1183,
+              "rmse": 0.5373278981888077,
+              "mean": 0.29444395653785027,
+              "p95": 1.1088256897517683,
+              "maximum": 4.231930953451316,
+              "total": 1183,
+              "valid": 1183,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 41,
+              "rmse": 4.265776120708764,
+              "mean": 3.1349968488662006,
+              "p95": 8.58165883738863,
+              "maximum": 13.065732062197508,
+              "total": 41,
+              "valid": 41,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 1,
+              "rmse": 13.597643378221118,
+              "mean": 13.597643378221118,
+              "p95": 13.597643378221118,
+              "maximum": 13.597643378221118,
+              "total": 11,
+              "valid": 1,
+              "valid_fraction": 0.09090909090909091
+            },
+            "unknown": {
+              "n": 10,
+              "rmse": 14.836374810431044,
+              "mean": 14.80441959856817,
+              "p95": 16.600418874144925,
+              "maximum": 17.091726767071503,
+              "total": 12,
+              "valid": 10,
+              "valid_fraction": 0.8333333333333334
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "a": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/a",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_a.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/a",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "config_sha256": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1246,
+              "rmse": 5.297534981896745,
+              "mean": 0.9441514735539456,
+              "p95": 2.0562303037789373,
+              "maximum": 73.14639562251256,
+              "total": 1247,
+              "valid": 1246,
+              "valid_fraction": 0.9991980753809142
+            },
+            "fully_visible": {
+              "n": 1183,
+              "rmse": 0.5406439998913086,
+              "mean": 0.29728717602696986,
+              "p95": 1.1156113739205218,
+              "maximum": 4.308661205491058,
+              "total": 1183,
+              "valid": 1183,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 41,
+              "rmse": 2.8873462428250445,
+              "mean": 2.5991733870891673,
+              "p95": 5.062625982813805,
+              "maximum": 5.487897575687503,
+              "total": 41,
+              "valid": 41,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 10,
+              "rmse": 54.02821616750254,
+              "mean": 50.438183178983266,
+              "p95": 71.13478608760254,
+              "maximum": 73.14639562251256,
+              "total": 11,
+              "valid": 10,
+              "valid_fraction": 0.9090909090909091
+            },
+            "unknown": {
+              "n": 12,
+              "rmse": 20.594326855441963,
+              "mean": 17.814505512318544,
+              "p95": 33.6201414715619,
+              "maximum": 35.70920448720159,
+              "total": 12,
+              "valid": 12,
+              "valid_fraction": 1.0
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "b": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/b",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_b.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/b",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "config_sha256": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1230,
+              "rmse": 0.7745062542953789,
+              "mean": 0.3639951022115997,
+              "p95": 1.410713718382694,
+              "maximum": 9.697319678197063,
+              "total": 1247,
+              "valid": 1230,
+              "valid_fraction": 0.9863672814755413
+            },
+            "fully_visible": {
+              "n": 1183,
+              "rmse": 0.4757447640201375,
+              "mean": 0.2822800889730044,
+              "p95": 1.1321196926211834,
+              "maximum": 3.868624022165305,
+              "total": 1183,
+              "valid": 1183,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 41,
+              "rmse": 1.8598464971268356,
+              "mean": 1.724392395851673,
+              "p95": 3.1093772252524583,
+              "maximum": 3.3466757474103965,
+              "total": 41,
+              "valid": 41,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 1,
+              "rmse": 4.522631479328865,
+              "mean": 4.522631479328865,
+              "p95": 4.522631479328865,
+              "maximum": 4.522631479328865,
+              "total": 11,
+              "valid": 1,
+              "valid_fraction": 0.09090909090909091
+            },
+            "unknown": {
+              "n": 5,
+              "rmse": 7.846034734068695,
+              "mean": 7.710782151191201,
+              "p95": 9.516882426411367,
+              "maximum": 9.697319678197063,
+              "total": 12,
+              "valid": 5,
+              "valid_fraction": 0.4166666666666667
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "c": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/c",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_c.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/c",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "config_sha256": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1247,
+              "rmse": 0.8135033640997676,
+              "mean": 0.33042635823186023,
+              "p95": 0.8817932330694511,
+              "maximum": 7.6352946407941555,
+              "total": 1247,
+              "valid": 1247,
+              "valid_fraction": 1.0
+            },
+            "fully_visible": {
+              "n": 1183,
+              "rmse": 0.296407564492787,
+              "mean": 0.2115046370407798,
+              "p95": 0.6501964795504852,
+              "maximum": 2.2021635291458694,
+              "total": 1183,
+              "valid": 1183,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 41,
+              "rmse": 1.3435562360738278,
+              "mean": 1.1124446045099563,
+              "p95": 2.270866580728067,
+              "maximum": 3.2378434951660284,
+              "total": 41,
+              "valid": 41,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 11,
+              "rmse": 6.3949998579176395,
+              "mean": 6.257385319261729,
+              "p95": 7.520078522792259,
+              "maximum": 7.6352946407941555,
+              "total": 11,
+              "valid": 11,
+              "valid_fraction": 1.0
+            },
+            "unknown": {
+              "n": 12,
+              "rmse": 4.056340733333983,
+              "mean": 3.9491846499249887,
+              "p95": 5.2091956313305445,
+              "maximum": 5.436353540625621,
+              "total": 12,
+              "valid": 12,
+              "valid_fraction": 1.0
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      }
+    },
+    "single_trial_2026-12-01-07-13-08_dataset": {
+      "v1": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/v1",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset",
+          "/home/holy/LosDreamer/src/dc_s2ekf_offline_v1/config/optimized_robust_20261201.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/v1",
+          "--version",
+          "v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "config_sha256": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "source_sha256": "2c476e7de4ffe3e155a7fe2bda03230c177afd862841eb23ce1ed08fa7600bbe",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1359,
+              "rmse": 2.335337620843865,
+              "mean": 0.778243914434596,
+              "p95": 3.352782416821201,
+              "maximum": 18.187298775863066,
+              "total": 1393,
+              "valid": 1359,
+              "valid_fraction": 0.9755922469490309
+            },
+            "fully_visible": {
+              "n": 1247,
+              "rmse": 0.7419940958882443,
+              "mean": 0.3243903814830393,
+              "p95": 1.1166321787586353,
+              "maximum": 12.055617892091488,
+              "total": 1247,
+              "valid": 1247,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 100,
+              "rmse": 8.187442778190746,
+              "mean": 6.379055162964144,
+              "p95": 15.758949818785064,
+              "maximum": 18.187298775863066,
+              "total": 117,
+              "valid": 100,
+              "valid_fraction": 0.8547008547008547
+            },
+            "fully_outside": {
+              "n": 12,
+              "rmse": 1.3463637419495014,
+              "mean": 1.2677631425709615,
+              "p95": 2.0880184114233318,
+              "maximum": 2.3690956970191634,
+              "total": 29,
+              "valid": 12,
+              "valid_fraction": 0.41379310344827586
+            },
+            "unknown": {
+              "n": 0,
+              "rmse": null,
+              "mean": null,
+              "p95": null,
+              "maximum": null,
+              "total": 0,
+              "valid": 0,
+              "valid_fraction": null
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "a": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/a",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_a.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/a",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "config_sha256": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1384,
+              "rmse": 2.7131517341545743,
+              "mean": 0.949030976176975,
+              "p95": 5.176833319295547,
+              "maximum": 18.63237188982794,
+              "total": 1393,
+              "valid": 1384,
+              "valid_fraction": 0.9935391241923905
+            },
+            "fully_visible": {
+              "n": 1247,
+              "rmse": 0.5588056989629502,
+              "mean": 0.30609149527221824,
+              "p95": 1.1233767793643872,
+              "maximum": 6.708634763694546,
+              "total": 1247,
+              "valid": 1247,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 117,
+              "rmse": 8.803967330686936,
+              "mean": 7.0328032058327254,
+              "p95": 15.102550978830166,
+              "maximum": 18.63237188982794,
+              "total": 117,
+              "valid": 117,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 20,
+              "rmse": 6.040885072911242,
+              "mean": 5.446240067102423,
+              "p95": 9.557466850034935,
+              "maximum": 10.293799086054198,
+              "total": 29,
+              "valid": 20,
+              "valid_fraction": 0.6896551724137931
+            },
+            "unknown": {
+              "n": 0,
+              "rmse": null,
+              "mean": null,
+              "p95": null,
+              "maximum": null,
+              "total": 0,
+              "valid": 0,
+              "valid_fraction": null
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "b": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/b",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_b.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/b",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "config_sha256": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1386,
+              "rmse": 2.9620801190019437,
+              "mean": 0.8947810610482516,
+              "p95": 2.8454487357577696,
+              "maximum": 36.04167938402384,
+              "total": 1393,
+              "valid": 1386,
+              "valid_fraction": 0.9949748743718593
+            },
+            "fully_visible": {
+              "n": 1247,
+              "rmse": 0.5460718927527397,
+              "mean": 0.3139820887752517,
+              "p95": 1.1662881526121955,
+              "maximum": 5.400357546787111,
+              "total": 1247,
+              "valid": 1247,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 112,
+              "rmse": 10.2057801004354,
+              "mean": 7.088127835080487,
+              "p95": 21.257432316469284,
+              "maximum": 36.04167938402384,
+              "total": 117,
+              "valid": 112,
+              "valid_fraction": 0.9572649572649573
+            },
+            "fully_outside": {
+              "n": 27,
+              "rmse": 2.135351052968013,
+              "mean": 2.0281691993008706,
+              "p95": 2.8356646601929634,
+              "maximum": 2.933750958326876,
+              "total": 29,
+              "valid": 27,
+              "valid_fraction": 0.9310344827586207
+            },
+            "unknown": {
+              "n": 0,
+              "rmse": null,
+              "mean": null,
+              "p95": null,
+              "maximum": null,
+              "total": 0,
+              "valid": 0,
+              "valid_fraction": null
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "c": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/c",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_c.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/c",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-07-13-08_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "config_sha256": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1392,
+              "rmse": 3.262206040867947,
+              "mean": 0.942872579015527,
+              "p95": 3.062170321847319,
+              "maximum": 27.51404456566011,
+              "total": 1393,
+              "valid": 1392,
+              "valid_fraction": 0.9992821249102656
+            },
+            "fully_visible": {
+              "n": 1247,
+              "rmse": 0.4244570504175784,
+              "mean": 0.266079981623556,
+              "p95": 0.9539476983950197,
+              "maximum": 3.2320018108538435,
+              "total": 1247,
+              "valid": 1247,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 117,
+              "rmse": 11.115786174248734,
+              "mean": 7.945750746866346,
+              "p95": 19.674279857272687,
+              "maximum": 27.51404456566011,
+              "total": 117,
+              "valid": 117,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 28,
+              "rmse": 2.1743737957566722,
+              "mean": 1.8222876972027306,
+              "p95": 3.889519037443655,
+              "maximum": 4.112847982455467,
+              "total": 29,
+              "valid": 28,
+              "valid_fraction": 0.9655172413793104
+            },
+            "unknown": {
+              "n": 0,
+              "rmse": null,
+              "mean": null,
+              "p95": null,
+              "maximum": null,
+              "total": 0,
+              "valid": 0,
+              "valid_fraction": null
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      }
+    },
+    "single_trial_2026-11-30-07-25-55_dataset": {
+      "v1": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/v1",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset",
+          "/home/holy/LosDreamer/src/dc_s2ekf_offline_v1/config/optimized_robust_20261201.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/v1",
+          "--version",
+          "v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "config_sha256": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "source_sha256": "2c476e7de4ffe3e155a7fe2bda03230c177afd862841eb23ce1ed08fa7600bbe",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1124,
+              "rmse": 4.132500566269023,
+              "mean": 1.236732013722116,
+              "p95": 5.30715785032524,
+              "maximum": 35.00960048299467,
+              "total": 1364,
+              "valid": 1148,
+              "valid_fraction": 0.841642228739003
+            },
+            "fully_visible": {
+              "n": 1023,
+              "rmse": 0.583194060370593,
+              "mean": 0.3864099288218018,
+              "p95": 1.2607226226959871,
+              "maximum": 3.424830688932974,
+              "total": 1023,
+              "valid": 1023,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 84,
+              "rmse": 9.963234681460214,
+              "mean": 7.095465803711671,
+              "p95": 22.529154729453435,
+              "maximum": 29.991930840908765,
+              "total": 84,
+              "valid": 84,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 2,
+              "rmse": 6.204009663471014,
+              "mean": 6.201103002737943,
+              "p95": 6.372002205894975,
+              "maximum": 6.3909910062457564,
+              "total": 172,
+              "valid": 2,
+              "valid_fraction": 0.011627906976744186
+            },
+            "unknown": {
+              "n": 15,
+              "rmse": 26.371592345834507,
+              "mean": 25.75787284811326,
+              "p95": 34.964168056958655,
+              "maximum": 35.00960048299467,
+              "total": 85,
+              "valid": 39,
+              "valid_fraction": 0.4588235294117647
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "a": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/a",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_a.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/a",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "config_sha256": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1136,
+              "rmse": 3.24092065014106,
+              "mean": 1.186927113051679,
+              "p95": 7.6287108043633065,
+              "maximum": 25.145669029778276,
+              "total": 1364,
+              "valid": 1160,
+              "valid_fraction": 0.8504398826979472
+            },
+            "fully_visible": {
+              "n": 1023,
+              "rmse": 0.5904180954563352,
+              "mean": 0.3889224502655841,
+              "p95": 1.2396900729085438,
+              "maximum": 3.805821911997233,
+              "total": 1023,
+              "valid": 1023,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 84,
+              "rmse": 7.571058344749799,
+              "mean": 6.334046841302471,
+              "p95": 13.726467051892206,
+              "maximum": 15.605226033715788,
+              "total": 84,
+              "valid": 84,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 6,
+              "rmse": 19.549596896878704,
+              "mean": 17.833072881981845,
+              "p95": 24.86453672279663,
+              "maximum": 25.145669029778276,
+              "total": 172,
+              "valid": 6,
+              "valid_fraction": 0.03488372093023256
+            },
+            "unknown": {
+              "n": 23,
+              "rmse": 13.936755377148824,
+              "mean": 13.540137471465911,
+              "p95": 20.451823763287944,
+              "maximum": 21.885053653012736,
+              "total": 85,
+              "valid": 47,
+              "valid_fraction": 0.5529411764705883
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "b": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/b",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_b.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/b",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "config_sha256": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1133,
+              "rmse": 6.232689104671024,
+              "mean": 1.6993695420286798,
+              "p95": 8.558591022587743,
+              "maximum": 61.035839756042776,
+              "total": 1364,
+              "valid": 1157,
+              "valid_fraction": 0.8482404692082112
+            },
+            "fully_visible": {
+              "n": 1023,
+              "rmse": 0.6910410694459594,
+              "mean": 0.4208935294574122,
+              "p95": 1.441516322773058,
+              "maximum": 5.379830770715198,
+              "total": 1023,
+              "valid": 1023,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 84,
+              "rmse": 8.94901667459569,
+              "mean": 7.048630544732255,
+              "p95": 16.039453450011624,
+              "maximum": 21.409319500347454,
+              "total": 84,
+              "valid": 84,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 3,
+              "rmse": 36.38247351444275,
+              "mean": 27.73120114773613,
+              "p95": 56.071461416314676,
+              "maximum": 61.035839756042776,
+              "total": 172,
+              "valid": 3,
+              "valid_fraction": 0.01744186046511628
+            },
+            "unknown": {
+              "n": 23,
+              "rmse": 37.7786923205452,
+              "mean": 35.631871360123654,
+              "p95": 52.94167332170083,
+              "maximum": 53.19303114720039,
+              "total": 85,
+              "valid": 47,
+              "valid_fraction": 0.5529411764705883
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      },
+      "c": {
+        "path": "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/c",
+        "command": [
+          "/usr/bin/python3",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset",
+          "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_c.yaml",
+          "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/c",
+          "--version",
+          "msc_v1",
+          "--prepared-run",
+          "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-11-30-07-25-55_dataset/filters/dc_s2ekf_v4/msc_curvature_a_final"
+        ],
+        "input_sha256": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "config_sha256": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+        "metrics": {
+          "groups": {
+            "all": {
+              "n": 1132,
+              "rmse": 5.14188409013924,
+              "mean": 1.5115431952681062,
+              "p95": 7.961278024706858,
+              "maximum": 42.1213136304468,
+              "total": 1364,
+              "valid": 1156,
+              "valid_fraction": 0.8475073313782991
+            },
+            "fully_visible": {
+              "n": 1023,
+              "rmse": 0.7009676690905239,
+              "mean": 0.425644923867706,
+              "p95": 1.327916901300572,
+              "maximum": 5.684350637316292,
+              "total": 1023,
+              "valid": 1023,
+              "valid_fraction": 1.0
+            },
+            "partially_visible": {
+              "n": 84,
+              "rmse": 8.121483258100367,
+              "mean": 6.424232372037854,
+              "p95": 16.032913804034095,
+              "maximum": 19.602028016212433,
+              "total": 84,
+              "valid": 84,
+              "valid_fraction": 1.0
+            },
+            "fully_outside": {
+              "n": 2,
+              "rmse": 8.213929600780355,
+              "mean": 8.211978707793758,
+              "p95": 8.373089239253726,
+              "maximum": 8.390990409415945,
+              "total": 172,
+              "valid": 2,
+              "valid_fraction": 0.011627906976744186
+            },
+            "unknown": {
+              "n": 23,
+              "rmse": 32.13477662515348,
+              "mean": 31.28576796782896,
+              "p95": 41.652622589405254,
+              "maximum": 42.1213136304468,
+              "total": 85,
+              "valid": 47,
+              "valid_fraction": 0.5529411764705883
+            }
+          },
+          "occlusion_windows": [],
+          "units": "degrees",
+          "source": "internal_bearing in camera_optical",
+          "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+        }
+      }
+    }
+  },
+  "analysis": {
+    "single_trial_2026-12-01-08-36-48_dataset": {
+      "gate_vs_v1": {
+        "rmse_ratio": 0.551632560847668,
+        "p95_ratio": 0.5863829505032879,
+        "validity_difference": 0.0,
+        "passed": true
+      },
+      "c_rmse_change_vs_b": -0.3769609527846731,
+      "paired": {
+        "v1": {
+          "all": {
+            "n": 1235,
+            "reference": {
+              "n": 1235,
+              "rmse": 1.677115324062393,
+              "mean": 0.5170072151835579,
+              "p95": 1.6733331382770085,
+              "maximum": 17.091726767071503
+            },
+            "candidate": {
+              "n": 1235,
+              "rmse": 0.5147932188278859,
+              "mean": 0.2715273055441757,
+              "p95": 0.7833350421939118,
+              "maximum": 4.959726761669009
+            }
+          },
+          "fully_visible": {
+            "n": 1183,
+            "reference": {
+              "n": 1183,
+              "rmse": 0.5373278981888077,
+              "mean": 0.29444395653785027,
+              "p95": 1.1088256897517683,
+              "maximum": 4.231930953451316
+            },
+            "candidate": {
+              "n": 1183,
+              "rmse": 0.296407564492787,
+              "mean": 0.2115046370407798,
+              "p95": 0.6501964795504852,
+              "maximum": 2.2021635291458694
+            }
+          },
+          "partially_visible": {
+            "n": 41,
+            "reference": {
+              "n": 41,
+              "rmse": 4.265776120708764,
+              "mean": 3.1349968488662006,
+              "p95": 8.58165883738863,
+              "maximum": 13.065732062197508
+            },
+            "candidate": {
+              "n": 41,
+              "rmse": 1.3435562360738278,
+              "mean": 1.1124446045099563,
+              "p95": 2.270866580728067,
+              "maximum": 3.2378434951660284
+            }
+          },
+          "fully_outside": {
+            "n": 1,
+            "reference": {
+              "n": 1,
+              "rmse": 13.597643378221118,
+              "mean": 13.597643378221118,
+              "p95": 13.597643378221118,
+              "maximum": 13.597643378221118
+            },
+            "candidate": {
+              "n": 1,
+              "rmse": 2.5854848445210985,
+              "mean": 2.5854848445210985,
+              "p95": 2.5854848445210985,
+              "maximum": 2.5854848445210985
+            }
+          }
+        },
+        "a": {
+          "all": {
+            "n": 1246,
+            "reference": {
+              "n": 1246,
+              "rmse": 5.297534981896745,
+              "mean": 0.9441514735539456,
+              "p95": 2.0562303037789373,
+              "maximum": 73.14639562251256
+            },
+            "candidate": {
+              "n": 1246,
+              "rmse": 0.7845578069920164,
+              "mean": 0.32456370310941857,
+              "p95": 0.8755544400257225,
+              "maximum": 7.404862404790362
+            }
+          },
+          "fully_visible": {
+            "n": 1183,
+            "reference": {
+              "n": 1183,
+              "rmse": 0.5406439998913086,
+              "mean": 0.29728717602696986,
+              "p95": 1.1156113739205218,
+              "maximum": 4.308661205491058
+            },
+            "candidate": {
+              "n": 1183,
+              "rmse": 0.296407564492787,
+              "mean": 0.2115046370407798,
+              "p95": 0.6501964795504852,
+              "maximum": 2.2021635291458694
+            }
+          },
+          "partially_visible": {
+            "n": 41,
+            "reference": {
+              "n": 41,
+              "rmse": 2.8873462428250445,
+              "mean": 2.5991733870891673,
+              "p95": 5.062625982813805,
+              "maximum": 5.487897575687503
+            },
+            "candidate": {
+              "n": 41,
+              "rmse": 1.3435562360738278,
+              "mean": 1.1124446045099563,
+              "p95": 2.270866580728067,
+              "maximum": 3.2378434951660284
+            }
+          },
+          "fully_outside": {
+            "n": 10,
+            "reference": {
+              "n": 10,
+              "rmse": 54.02821616750254,
+              "mean": 50.438183178983266,
+              "p95": 71.13478608760254,
+              "maximum": 73.14639562251256
+            },
+            "candidate": {
+              "n": 10,
+              "rmse": 6.257463789417347,
+              "mean": 6.119594387108487,
+              "p95": 7.332225215188413,
+              "maximum": 7.404862404790362
+            }
+          }
+        },
+        "b": {
+          "all": {
+            "n": 1230,
+            "reference": {
+              "n": 1230,
+              "rmse": 0.7745062542953789,
+              "mean": 0.3639951022115997,
+              "p95": 1.410713718382694,
+              "maximum": 9.697319678197063
+            },
+            "candidate": {
+              "n": 1230,
+              "rmse": 0.4332515371783998,
+              "mean": 0.2548475129375991,
+              "p95": 0.7628592514044373,
+              "maximum": 3.731707498809356
+            }
+          },
+          "fully_visible": {
+            "n": 1183,
+            "reference": {
+              "n": 1183,
+              "rmse": 0.4757447640201375,
+              "mean": 0.2822800889730044,
+              "p95": 1.1321196926211834,
+              "maximum": 3.868624022165305
+            },
+            "candidate": {
+              "n": 1183,
+              "rmse": 0.296407564492787,
+              "mean": 0.2115046370407798,
+              "p95": 0.6501964795504852,
+              "maximum": 2.2021635291458694
+            }
+          },
+          "partially_visible": {
+            "n": 41,
+            "reference": {
+              "n": 41,
+              "rmse": 1.8598464971268356,
+              "mean": 1.724392395851673,
+              "p95": 3.1093772252524583,
+              "maximum": 3.3466757474103965
+            },
+            "candidate": {
+              "n": 41,
+              "rmse": 1.3435562360738278,
+              "mean": 1.1124446045099563,
+              "p95": 2.270866580728067,
+              "maximum": 3.2378434951660284
+            }
+          },
+          "fully_outside": {
+            "n": 1,
+            "reference": {
+              "n": 1,
+              "rmse": 4.522631479328865,
+              "mean": 4.522631479328865,
+              "p95": 4.522631479328865,
+              "maximum": 4.522631479328865
+            },
+            "candidate": {
+              "n": 1,
+              "rmse": 2.5854848445210985,
+              "mean": 2.5854848445210985,
+              "p95": 2.5854848445210985,
+              "maximum": 2.5854848445210985
+            }
+          }
+        }
+      },
+      "state_audit": {
+        "evaluation_ticks": 1247,
+        "valid_ticks": 1247,
+        "status_counts": {
+          "COAST_IN_VIEW": 303,
+          "TRACKING": 923,
+          "COAST_OUT_OF_VIEW": 21
+        },
+        "all_numeric_fields_finite": true,
+        "negative_variance_samples": 0,
+        "non_psd_bearing_samples": 0,
+        "max_initializations": 1,
+        "true_radius_m": 0.5,
+        "valid_estimated_radius_m": {
+          "minimum": 0.30183512465417717,
+          "median": 0.34689567575967684,
+          "maximum": 0.5672468930509756,
+          "final": 0.5533881016586364
+        },
+        "valid_delta_variance": {
+          "minimum": 0.0315728822934214,
+          "median": 0.341600388693845,
+          "maximum": 0.422326131817788,
+          "final": 0.0315728822934214
+        },
+        "last_fully_visible_radius_m": 0.5541353216044842,
+        "range_errors": {
+          "all": {
+            "n": 1247,
+            "rmse": 9.136554652436185,
+            "mean": 6.487439885756753,
+            "p95": 18.109498003419457,
+            "maximum": 18.873356430840833,
+            "units": "metres"
+          },
+          "fully_visible": {
+            "n": 1183,
+            "rmse": 9.38038316017331,
+            "mean": 6.832192382624434,
+            "p95": 18.163224270582113,
+            "maximum": 18.873356430840833,
+            "units": "metres"
+          },
+          "partially_visible": {
+            "n": 41,
+            "rmse": 0.16832906699184444,
+            "mean": 0.14181021125557294,
+            "p95": 0.3303976217691611,
+            "maximum": 0.3558856603345708,
+            "units": "metres"
+          }
+        }
+      },
+      "worst_fully_visible_windows": [
+        {
+          "relative_window_s": [
+            14,
+            16
+          ],
+          "n": 100,
+          "v1_rmse_deg": 0.2753146937446874,
+          "c_rmse_deg": 0.32306064305581506,
+          "c_minus_v1_squared_error_sum": 2.856999849990573
+        },
+        {
+          "relative_window_s": [
+            22,
+            24
+          ],
+          "n": 100,
+          "v1_rmse_deg": 0.23624323297723296,
+          "c_rmse_deg": 0.2434207114560528,
+          "c_minus_v1_squared_error_sum": 0.3442777638235761
+        },
+        {
+          "relative_window_s": [
+            12,
+            14
+          ],
+          "n": 100,
+          "v1_rmse_deg": 0.16350014367973423,
+          "c_rmse_deg": 0.16733486057150812,
+          "c_minus_v1_squared_error_sum": 0.12686585791923297
+        }
+      ],
+      "truth_source": "/balloons/physics_truth",
+      "truth_time_basis": "physics-end simulation header stamp; actual camera optical pose"
+    },
+    "single_trial_2026-12-01-07-13-08_dataset": {
+      "gate_vs_v1": {
+        "rmse_ratio": 0.5720490941500809,
+        "p95_ratio": 0.8543079059888167,
+        "validity_difference": 0.0,
+        "passed": true
+      },
+      "c_rmse_change_vs_b": -0.22270848206836436,
+      "paired": {
+        "v1": {
+          "all": {
+            "n": 1359,
+            "reference": {
+              "n": 1359,
+              "rmse": 2.335337620843865,
+              "mean": 0.778243914434596,
+              "p95": 3.352782416821201,
+              "maximum": 18.187298775863066
+            },
+            "candidate": {
+              "n": 1359,
+              "rmse": 2.741588052157628,
+              "mean": 0.753088508784528,
+              "p95": 1.614335405289438,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_visible": {
+            "n": 1247,
+            "reference": {
+              "n": 1247,
+              "rmse": 0.7419940958882443,
+              "mean": 0.3243903814830393,
+              "p95": 1.1166321787586353,
+              "maximum": 12.055617892091488
+            },
+            "candidate": {
+              "n": 1247,
+              "rmse": 0.4244570504175784,
+              "mean": 0.266079981623556,
+              "p95": 0.9539476983950197,
+              "maximum": 3.2320018108538435
+            }
+          },
+          "partially_visible": {
+            "n": 100,
+            "reference": {
+              "n": 100,
+              "rmse": 8.187442778190746,
+              "mean": 6.379055162964144,
+              "p95": 15.758949818785064,
+              "maximum": 18.187298775863066
+            },
+            "candidate": {
+              "n": 100,
+              "rmse": 9.991520392415644,
+              "mean": 6.833672508881714,
+              "p95": 19.45039301657441,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_outside": {
+            "n": 12,
+            "reference": {
+              "n": 12,
+              "rmse": 1.3463637419495014,
+              "mean": 1.2677631425709615,
+              "p95": 2.0880184114233318,
+              "maximum": 2.3690956970191634
+            },
+            "candidate": {
+              "n": 12,
+              "rmse": 0.7608296713380083,
+              "mean": 0.68985795545232,
+              "p95": 1.0723376768252209,
+              "maximum": 1.134210327465624
+            }
+          }
+        },
+        "a": {
+          "all": {
+            "n": 1384,
+            "reference": {
+              "n": 1384,
+              "rmse": 2.7131517341545743,
+              "mean": 0.949030976176975,
+              "p95": 5.176833319295547,
+              "maximum": 18.63237188982794
+            },
+            "candidate": {
+              "n": 1384,
+              "rmse": 3.261168534741509,
+              "mean": 0.9286343618477222,
+              "p95": 2.5512950696531624,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_visible": {
+            "n": 1247,
+            "reference": {
+              "n": 1247,
+              "rmse": 0.5588056989629502,
+              "mean": 0.30609149527221824,
+              "p95": 1.1233767793643872,
+              "maximum": 6.708634763694546
+            },
+            "candidate": {
+              "n": 1247,
+              "rmse": 0.4244570504175784,
+              "mean": 0.266079981623556,
+              "p95": 0.9539476983950197,
+              "maximum": 3.2320018108538435
+            }
+          },
+          "partially_visible": {
+            "n": 117,
+            "reference": {
+              "n": 117,
+              "rmse": 8.803967330686936,
+              "mean": 7.0328032058327254,
+              "p95": 15.102550978830166,
+              "maximum": 18.63237188982794
+            },
+            "candidate": {
+              "n": 117,
+              "rmse": 11.115786174248734,
+              "mean": 7.945750746866346,
+              "p95": 19.674279857272687,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_outside": {
+            "n": 20,
+            "reference": {
+              "n": 20,
+              "rmse": 6.040885072911242,
+              "mean": 5.446240067102423,
+              "p95": 9.557466850034935,
+              "maximum": 10.293799086054198
+            },
+            "candidate": {
+              "n": 20,
+              "rmse": 1.376197013757525,
+              "mean": 1.188769116465518,
+              "p95": 2.2771839727622556,
+              "maximum": 2.5911097153821303
+            }
+          }
+        },
+        "b": {
+          "all": {
+            "n": 1386,
+            "reference": {
+              "n": 1386,
+              "rmse": 2.9620801190019437,
+              "mean": 0.8947810610482516,
+              "p95": 2.8454487357577696,
+              "maximum": 36.04167938402384
+            },
+            "candidate": {
+              "n": 1386,
+              "rmse": 3.006390225736419,
+              "mean": 0.8685684917174249,
+              "p95": 2.8127212050836605,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_visible": {
+            "n": 1247,
+            "reference": {
+              "n": 1247,
+              "rmse": 0.5460718927527397,
+              "mean": 0.3139820887752517,
+              "p95": 1.1662881526121955,
+              "maximum": 5.400357546787111
+            },
+            "candidate": {
+              "n": 1247,
+              "rmse": 0.4244570504175784,
+              "mean": 0.266079981623556,
+              "p95": 0.9539476983950197,
+              "maximum": 3.2320018108538435
+            }
+          },
+          "partially_visible": {
+            "n": 112,
+            "reference": {
+              "n": 112,
+              "rmse": 10.2057801004354,
+              "mean": 7.088127835080487,
+              "p95": 21.257432316469284,
+              "maximum": 36.04167938402384
+            },
+            "candidate": {
+              "n": 112,
+              "rmse": 10.431352017620886,
+              "mean": 7.367169508004959,
+              "p95": 19.38319727522844,
+              "maximum": 27.51404456566011
+            }
+          },
+          "fully_outside": {
+            "n": 27,
+            "reference": {
+              "n": 27,
+              "rmse": 2.135351052968013,
+              "mean": 2.0281691993008706,
+              "p95": 2.8356646601929634,
+              "maximum": 2.933750958326876
+            },
+            "candidate": {
+              "n": 27,
+              "rmse": 2.0679719961574072,
+              "mean": 1.7374521310822588,
+              "p95": 3.702179075336733,
+              "maximum": 3.9074324723618337
+            }
+          }
+        }
+      },
+      "state_audit": {
+        "evaluation_ticks": 1393,
+        "valid_ticks": 1392,
+        "status_counts": {
+          "COAST_IN_VIEW": 421,
+          "TRACKING": 945,
+          "COAST_OUT_OF_VIEW": 26,
+          "LOST": 1
+        },
+        "all_numeric_fields_finite": true,
+        "negative_variance_samples": 0,
+        "non_psd_bearing_samples": 0,
+        "max_initializations": 1,
+        "true_radius_m": 0.5,
+        "valid_estimated_radius_m": {
+          "minimum": 0.3018855787332868,
+          "median": 0.3473742854465368,
+          "maximum": 0.6656764678247824,
+          "final": 0.5898792972146732
+        },
+        "valid_delta_variance": {
+          "minimum": 0.0209329296335315,
+          "median": 0.324557333665913,
+          "maximum": 0.422327277768857,
+          "final": 0.0209329296335315
+        },
+        "last_fully_visible_radius_m": 0.5904672451707639,
+        "range_errors": {
+          "all": {
+            "n": 1392,
+            "rmse": 8.626581139725568,
+            "mean": 5.8829195460525145,
+            "p95": 18.07871369921454,
+            "maximum": 18.745175504675547,
+            "units": "metres"
+          },
+          "fully_visible": {
+            "n": 1247,
+            "rmse": 9.112206277220947,
+            "mean": 6.513650945658807,
+            "p95": 18.20319851254715,
+            "maximum": 18.745175504675547,
+            "units": "metres"
+          },
+          "partially_visible": {
+            "n": 117,
+            "rmse": 0.3814149434196388,
+            "mean": 0.3176369927734767,
+            "p95": 0.7699948417160892,
+            "maximum": 0.8611315549236842,
+            "units": "metres"
+          }
+        }
+      },
+      "worst_fully_visible_windows": [
+        {
+          "relative_window_s": [
+            16,
+            18
+          ],
+          "n": 71,
+          "v1_rmse_deg": 0.6829988039418435,
+          "c_rmse_deg": 0.7974464978574137,
+          "c_minus_v1_squared_error_sum": 12.029782103893638
+        },
+        {
+          "relative_window_s": [
+            14,
+            16
+          ],
+          "n": 100,
+          "v1_rmse_deg": 0.3350573337213079,
+          "c_rmse_deg": 0.364635130385421,
+          "c_minus_v1_squared_error_sum": 2.069536143076102
+        },
+        {
+          "relative_window_s": [
+            12,
+            14
+          ],
+          "n": 100,
+          "v1_rmse_deg": 0.1936488430789566,
+          "c_rmse_deg": 0.19655933555603922,
+          "c_minus_v1_squared_error_sum": 0.11356979684132548
+        }
+      ],
+      "truth_source": "/gazebo/model_states",
+      "truth_time_basis": "bag receipt time; both model poses from same message"
+    },
+    "single_trial_2026-11-30-07-25-55_dataset": {
+      "gate_vs_v1": {
+        "rmse_ratio": 1.2019458302526114,
+        "p95_ratio": 1.0532982254739696,
+        "validity_difference": 0.0,
+        "passed": false
+      },
+      "c_rmse_change_vs_b": 0.014364702885927061,
+      "paired": {
+        "v1": {
+          "all": {
+            "n": 1124,
+            "reference": {
+              "n": 1124,
+              "rmse": 4.132500566269023,
+              "mean": 1.236732013722116,
+              "p95": 5.30715785032524,
+              "maximum": 35.00960048299467
+            },
+            "candidate": {
+              "n": 1124,
+              "rmse": 4.023650626391308,
+              "mean": 1.2503320729467913,
+              "p95": 6.239098660601125,
+              "maximum": 38.46472499473541
+            }
+          },
+          "fully_visible": {
+            "n": 1023,
+            "reference": {
+              "n": 1023,
+              "rmse": 0.583194060370593,
+              "mean": 0.3864099288218018,
+              "p95": 1.2607226226959871,
+              "maximum": 3.424830688932974
+            },
+            "candidate": {
+              "n": 1023,
+              "rmse": 0.7009676690905239,
+              "mean": 0.425644923867706,
+              "p95": 1.327916901300572,
+              "maximum": 5.684350637316292
+            }
+          },
+          "partially_visible": {
+            "n": 84,
+            "reference": {
+              "n": 84,
+              "rmse": 9.963234681460214,
+              "mean": 7.095465803711671,
+              "p95": 22.529154729453435,
+              "maximum": 29.991930840908765
+            },
+            "candidate": {
+              "n": 84,
+              "rmse": 8.121483258100367,
+              "mean": 6.424232372037854,
+              "p95": 16.032913804034095,
+              "maximum": 19.602028016212433
+            }
+          },
+          "fully_outside": {
+            "n": 2,
+            "reference": {
+              "n": 2,
+              "rmse": 6.204009663471014,
+              "mean": 6.201103002737943,
+              "p95": 6.372002205894975,
+              "maximum": 6.3909910062457564
+            },
+            "candidate": {
+              "n": 2,
+              "rmse": 8.213929600780355,
+              "mean": 8.211978707793758,
+              "p95": 8.373089239253726,
+              "maximum": 8.390990409415945
+            }
+          }
+        },
+        "a": {
+          "all": {
+            "n": 1132,
+            "reference": {
+              "n": 1132,
+              "rmse": 2.9312648871000864,
+              "mean": 1.1082693948538571,
+              "p95": 7.062282351769099,
+              "maximum": 21.885053653012736
+            },
+            "candidate": {
+              "n": 1132,
+              "rmse": 5.14188409013924,
+              "mean": 1.5115431952681062,
+              "p95": 7.961278024706858,
+              "maximum": 42.1213136304468
+            }
+          },
+          "fully_visible": {
+            "n": 1023,
+            "reference": {
+              "n": 1023,
+              "rmse": 0.5904180954563352,
+              "mean": 0.3889224502655841,
+              "p95": 1.2396900729085438,
+              "maximum": 3.805821911997233
+            },
+            "candidate": {
+              "n": 1023,
+              "rmse": 0.7009676690905239,
+              "mean": 0.425644923867706,
+              "p95": 1.327916901300572,
+              "maximum": 5.684350637316292
+            }
+          },
+          "partially_visible": {
+            "n": 84,
+            "reference": {
+              "n": 84,
+              "rmse": 7.571058344749799,
+              "mean": 6.334046841302471,
+              "p95": 13.726467051892206,
+              "maximum": 15.605226033715788
+            },
+            "candidate": {
+              "n": 84,
+              "rmse": 8.121483258100367,
+              "mean": 6.424232372037854,
+              "p95": 16.032913804034095,
+              "maximum": 19.602028016212433
+            }
+          },
+          "fully_outside": {
+            "n": 2,
+            "reference": {
+              "n": 2,
+              "rmse": 6.6169468658143185,
+              "mean": 6.60509591987493,
+              "p95": 6.961356931707271,
+              "maximum": 7.0009414885775305
+            },
+            "candidate": {
+              "n": 2,
+              "rmse": 8.213929600780355,
+              "mean": 8.211978707793758,
+              "p95": 8.373089239253726,
+              "maximum": 8.390990409415945
+            }
+          }
+        },
+        "b": {
+          "all": {
+            "n": 1132,
+            "reference": {
+              "n": 1132,
+              "rmse": 5.965715707139341,
+              "mean": 1.646952165514533,
+              "p95": 8.255361775895626,
+              "maximum": 53.19303114720039
+            },
+            "candidate": {
+              "n": 1132,
+              "rmse": 5.14188409013924,
+              "mean": 1.5115431952681062,
+              "p95": 7.961278024706858,
+              "maximum": 42.1213136304468
+            }
+          },
+          "fully_visible": {
+            "n": 1023,
+            "reference": {
+              "n": 1023,
+              "rmse": 0.6910410694459594,
+              "mean": 0.4208935294574122,
+              "p95": 1.441516322773058,
+              "maximum": 5.379830770715198
+            },
+            "candidate": {
+              "n": 1023,
+              "rmse": 0.7009676690905239,
+              "mean": 0.425644923867706,
+              "p95": 1.327916901300572,
+              "maximum": 5.684350637316292
+            }
+          },
+          "partially_visible": {
+            "n": 84,
+            "reference": {
+              "n": 84,
+              "rmse": 8.94901667459569,
+              "mean": 7.048630544732255,
+              "p95": 16.039453450011624,
+              "maximum": 21.409319500347454
+            },
+            "candidate": {
+              "n": 84,
+              "rmse": 8.121483258100367,
+              "mean": 6.424232372037854,
+              "p95": 16.032913804034095,
+              "maximum": 19.602028016212433
+            }
+          },
+          "fully_outside": {
+            "n": 2,
+            "reference": {
+              "n": 2,
+              "rmse": 11.083307321419284,
+              "mean": 11.078881843582804,
+              "p95": 11.36073890724389,
+              "maximum": 11.392056358761788
+            },
+            "candidate": {
+              "n": 2,
+              "rmse": 8.213929600780355,
+              "mean": 8.211978707793758,
+              "p95": 8.373089239253726,
+              "maximum": 8.390990409415945
+            }
+          }
+        }
+      },
+      "state_audit": {
+        "evaluation_ticks": 1364,
+        "valid_ticks": 1156,
+        "status_counts": {
+          "TRACKING": 945,
+          "COAST_IN_VIEW": 182,
+          "COAST_OUT_OF_VIEW": 29,
+          "LOST": 208
+        },
+        "all_numeric_fields_finite": true,
+        "negative_variance_samples": 0,
+        "non_psd_bearing_samples": 0,
+        "max_initializations": 1,
+        "true_radius_m": 0.5,
+        "valid_estimated_radius_m": {
+          "minimum": 0.30146864822335323,
+          "median": 0.34673248228192854,
+          "maximum": 0.657949616029651,
+          "final": 0.641583901545028
+        },
+        "valid_delta_variance": {
+          "minimum": 0.0328987056202853,
+          "median": 0.348102390878004,
+          "maximum": 0.422246014006575,
+          "final": 0.0328987056202853
+        },
+        "last_fully_visible_radius_m": 0.6118139803179133,
+        "range_errors": {
+          "all": {
+            "n": 1132,
+            "rmse": 9.198945384689118,
+            "mean": 6.667916027953881,
+            "p95": 18.013088152676346,
+            "maximum": 18.83420016196935,
+            "units": "metres"
+          },
+          "fully_visible": {
+            "n": 1023,
+            "rmse": 9.674679572426578,
+            "mean": 7.326609956824592,
+            "p95": 18.185095908847494,
+            "maximum": 18.83420016196935,
+            "units": "metres"
+          },
+          "partially_visible": {
+            "n": 84,
+            "rmse": 0.3930776444320945,
+            "mean": 0.3418958338463219,
+            "p95": 0.7221189646137414,
+            "maximum": 0.8438289552769191,
+            "units": "metres"
+          }
+        }
+      },
+      "worst_fully_visible_windows": [
+        {
+          "relative_window_s": [
+            16,
+            18
+          ],
+          "n": 43,
+          "v1_rmse_deg": 1.4608968183903532,
+          "c_rmse_deg": 2.345249303145424,
+          "c_minus_v1_squared_error_sum": 144.7369155366046
+        },
+        {
+          "relative_window_s": [
+            14,
+            16
+          ],
+          "n": 96,
+          "v1_rmse_deg": 0.7564089565341889,
+          "c_rmse_deg": 0.79175417694278,
+          "c_minus_v1_squared_error_sum": 5.253136049395064
+        },
+        {
+          "relative_window_s": [
+            22,
+            24
+          ],
+          "n": 53,
+          "v1_rmse_deg": 0.693237787279779,
+          "c_rmse_deg": 0.7355885138727888,
+          "c_minus_v1_squared_error_sum": 3.207127097537727
+        }
+      ],
+      "truth_source": "/gazebo/model_states",
+      "truth_time_basis": "bag receipt time; both model poses from same message"
+    }
+  },
+  "occlusions": {
+    "v1": {
+      "path": "results/msc_stage_c_evaluation_20261206_01/occlusions/v1",
+      "command": [
+        "/usr/bin/python3",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+        "/home/holy/LosDreamer/src/dc_s2ekf_offline_v1/config/optimized_robust_20261201.yaml",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/occlusions/v1",
+        "--version",
+        "v1",
+        "--prepared-run",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_occlusion_a"
+      ],
+      "input_sha256": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+      "config_sha256": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+      "source_sha256": "2c476e7de4ffe3e155a7fe2bda03230c177afd862841eb23ce1ed08fa7600bbe",
+      "metrics": {
+        "groups": {
+          "all": {
+            "n": 1177,
+            "rmse": 1.7392081657169045,
+            "mean": 0.5485882171441234,
+            "p95": 1.7012891026957198,
+            "maximum": 17.411993612347842,
+            "total": 1247,
+            "valid": 1177,
+            "valid_fraction": 0.9438652766639936
+          },
+          "fully_visible": {
+            "n": 1125,
+            "rmse": 0.5565410185960059,
+            "mean": 0.3137027655110701,
+            "p95": 1.1404271125842484,
+            "maximum": 4.232411641718576,
+            "total": 1183,
+            "valid": 1125,
+            "valid_fraction": 0.9509721048182587
+          },
+          "partially_visible": {
+            "n": 41,
+            "rmse": 4.258135808667725,
+            "mean": 3.1312079727145052,
+            "p95": 8.569788991908668,
+            "maximum": 13.021705946278741,
+            "total": 41,
+            "valid": 41,
+            "valid_fraction": 1.0
+          },
+          "fully_outside": {
+            "n": 1,
+            "rmse": 13.72160656618952,
+            "mean": 13.72160656618952,
+            "p95": 13.72160656618952,
+            "maximum": 13.72160656618952,
+            "total": 11,
+            "valid": 1,
+            "valid_fraction": 0.09090909090909091
+          },
+          "unknown": {
+            "n": 10,
+            "rmse": 15.100014711759595,
+            "mean": 15.067158693119506,
+            "p95": 16.92023193038788,
+            "maximum": 17.411993612347842,
+            "total": 12,
+            "valid": 10,
+            "valid_fraction": 0.8333333333333334
+          }
+        },
+        "occlusion_windows": [
+          {
+            "start_s": 32.400999999999996,
+            "duration_s": 0.2,
+            "errors": {
+              "n": 10,
+              "rmse": 0.22176176219057647,
+              "mean": 0.2098809261931703,
+              "p95": 0.3089032612415698,
+              "maximum": 0.325463544526291
+            },
+            "valid_fraction": 1.0,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.24195322278428597
+          },
+          {
+            "start_s": 36.400999999999996,
+            "duration_s": 0.5,
+            "errors": {
+              "n": 14,
+              "rmse": 0.18383033121701406,
+              "mean": 0.16732434819799624,
+              "p95": 0.25034554413019494,
+              "maximum": 0.2614507772075486
+            },
+            "valid_fraction": 0.56,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.3856028921014706
+          },
+          {
+            "start_s": 41.400999999999996,
+            "duration_s": 1.0,
+            "errors": {
+              "n": 14,
+              "rmse": 0.2595128831292136,
+              "mean": 0.2124982317736679,
+              "p95": 0.5030421979195281,
+              "maximum": 0.6118973253250259
+            },
+            "valid_fraction": 0.28,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.9406832225872434
+          }
+        ],
+        "units": "degrees",
+        "source": "internal_bearing in camera_optical",
+        "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+      }
+    },
+    "a": {
+      "path": "results/msc_stage_c_evaluation_20261206_01/occlusions/a",
+      "command": [
+        "/usr/bin/python3",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_a.yaml",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/occlusions/a",
+        "--version",
+        "msc_v1",
+        "--prepared-run",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_occlusion_a"
+      ],
+      "input_sha256": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+      "config_sha256": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+      "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+      "metrics": {
+        "groups": {
+          "all": {
+            "n": 1211,
+            "rmse": 5.375027602653754,
+            "mean": 0.9881421666016735,
+            "p95": 2.068302264756407,
+            "maximum": 73.14639562286521,
+            "total": 1247,
+            "valid": 1211,
+            "valid_fraction": 0.9711307137129109
+          },
+          "fully_visible": {
+            "n": 1148,
+            "rmse": 0.5639440090232941,
+            "mean": 0.32397051998395743,
+            "p95": 1.155634488379114,
+            "maximum": 4.308661205776589,
+            "total": 1183,
+            "valid": 1148,
+            "valid_fraction": 0.9704142011834319
+          },
+          "partially_visible": {
+            "n": 41,
+            "rmse": 2.887346242808157,
+            "mean": 2.599173387069796,
+            "p95": 5.062625982644882,
+            "maximum": 5.487897575892909,
+            "total": 41,
+            "valid": 41,
+            "valid_fraction": 1.0
+          },
+          "fully_outside": {
+            "n": 10,
+            "rmse": 54.02821616780204,
+            "mean": 50.438183179295635,
+            "p95": 71.13478608795116,
+            "maximum": 73.14639562286521,
+            "total": 11,
+            "valid": 10,
+            "valid_fraction": 0.9090909090909091
+          },
+          "unknown": {
+            "n": 12,
+            "rmse": 20.59432685563877,
+            "mean": 17.814505512518817,
+            "p95": 33.620141471825086,
+            "maximum": 35.7092044874699,
+            "total": 12,
+            "valid": 12,
+            "valid_fraction": 1.0
+          }
+        },
+        "occlusion_windows": [
+          {
+            "start_s": 32.400999999999996,
+            "duration_s": 0.2,
+            "errors": {
+              "n": 10,
+              "rmse": 0.2147987167469099,
+              "mean": 0.20394063701544868,
+              "p95": 0.29838629312673287,
+              "maximum": 0.31491446712135807
+            },
+            "valid_fraction": 1.0,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.07499529306359622
+          },
+          {
+            "start_s": 36.400999999999996,
+            "duration_s": 0.5,
+            "errors": {
+              "n": 25,
+              "rmse": 0.45411699142975764,
+              "mean": 0.38041601653772544,
+              "p95": 0.8037955859733249,
+              "maximum": 0.8722081023186248
+            },
+            "valid_fraction": 1.0,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.3856028921014715
+          },
+          {
+            "start_s": 41.400999999999996,
+            "duration_s": 1.0,
+            "errors": {
+              "n": 25,
+              "rmse": 0.5968046201318223,
+              "mean": 0.4704879581566594,
+              "p95": 1.1451631892433518,
+              "maximum": 1.2671350110958628
+            },
+            "valid_fraction": 0.5,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.9406832225872459
+          }
+        ],
+        "units": "degrees",
+        "source": "internal_bearing in camera_optical",
+        "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+      }
+    },
+    "b": {
+      "path": "results/msc_stage_c_evaluation_20261206_01/occlusions/b",
+      "command": [
+        "/usr/bin/python3",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_b.yaml",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/occlusions/b",
+        "--version",
+        "msc_v1",
+        "--prepared-run",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_occlusion_a"
+      ],
+      "input_sha256": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+      "config_sha256": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+      "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+      "metrics": {
+        "groups": {
+          "all": {
+            "n": 1193,
+            "rmse": 0.7964849109987165,
+            "mean": 0.3916945534450602,
+            "p95": 1.4185512742982158,
+            "maximum": 9.69731967702842,
+            "total": 1247,
+            "valid": 1193,
+            "valid_fraction": 0.9566960705693665
+          },
+          "fully_visible": {
+            "n": 1146,
+            "rmse": 0.5002176221627526,
+            "mean": 0.3084772877815891,
+            "p95": 1.1679477878159892,
+            "maximum": 3.8686240220431696,
+            "total": 1183,
+            "valid": 1146,
+            "valid_fraction": 0.9687235841081995
+          },
+          "partially_visible": {
+            "n": 41,
+            "rmse": 1.859846497207509,
+            "mean": 1.7243923959222416,
+            "p95": 3.1093772254560545,
+            "maximum": 3.346675748304659,
+            "total": 41,
+            "valid": 41,
+            "valid_fraction": 1.0
+          },
+          "fully_outside": {
+            "n": 1,
+            "rmse": 4.522631478658051,
+            "mean": 4.522631478658051,
+            "p95": 4.522631478658051,
+            "maximum": 4.522631478658051,
+            "total": 11,
+            "valid": 1,
+            "valid_fraction": 0.09090909090909091
+          },
+          "unknown": {
+            "n": 5,
+            "rmse": 7.846034733034275,
+            "mean": 7.710782150157125,
+            "p95": 9.51688242525552,
+            "maximum": 9.69731967702842,
+            "total": 12,
+            "valid": 5,
+            "valid_fraction": 0.4166666666666667
+          }
+        },
+        "occlusion_windows": [
+          {
+            "start_s": 32.400999999999996,
+            "duration_s": 0.2,
+            "errors": {
+              "n": 10,
+              "rmse": 0.2169722943174322,
+              "mean": 0.20598783429675765,
+              "p95": 0.3016394206467724,
+              "maximum": 0.31811652043132405
+            },
+            "valid_fraction": 1.0,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.07279901734241993
+          },
+          {
+            "start_s": 36.400999999999996,
+            "duration_s": 0.5,
+            "errors": {
+              "n": 24,
+              "rmse": 0.4719173568055982,
+              "mean": 0.39525756601612855,
+              "p95": 0.8435153807857358,
+              "maximum": 0.8936147051750412
+            },
+            "valid_fraction": 0.96,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.3856028921014715
+          },
+          {
+            "start_s": 41.400999999999996,
+            "duration_s": 1.0,
+            "errors": {
+              "n": 24,
+              "rmse": 0.5945905260130547,
+              "mean": 0.47316356919141694,
+              "p95": 1.1293623340469543,
+              "maximum": 1.251042533194129
+            },
+            "valid_fraction": 0.48,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.9406832225872459
+          }
+        ],
+        "units": "degrees",
+        "source": "internal_bearing in camera_optical",
+        "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+      }
+    },
+    "c": {
+      "path": "results/msc_stage_c_evaluation_20261206_01/occlusions/c",
+      "command": [
+        "/usr/bin/python3",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/scripts/replay_evaluate.py",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset",
+        "/home/holy/LosDreamer/src/dc_mscekf_offline_v1/config/msc_stage_c.yaml",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/occlusions/c",
+        "--version",
+        "msc_v1",
+        "--prepared-run",
+        "/home/holy/LosDreamer/dataset/isb-nmpc/single_trial_2026-12-01-08-36-48_dataset/filters/dc_s2ekf_v4/msc_curvature_occlusion_a"
+      ],
+      "input_sha256": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+      "config_sha256": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+      "source_sha256": "6f066198151844ca46227920435a97dcc807dcfeaf2268f55af8d3f3a66dd3ee",
+      "metrics": {
+        "groups": {
+          "all": {
+            "n": 1210,
+            "rmse": 0.8225853203968817,
+            "mean": 0.3510168756725246,
+            "p95": 0.9041927597848437,
+            "maximum": 7.542633482038735,
+            "total": 1247,
+            "valid": 1210,
+            "valid_fraction": 0.9703287890938251
+          },
+          "fully_visible": {
+            "n": 1146,
+            "rmse": 0.31965462951913975,
+            "mean": 0.2312557034699434,
+            "p95": 0.6893537833608968,
+            "maximum": 2.2119239137907556,
+            "total": 1183,
+            "valid": 1146,
+            "valid_fraction": 0.9687235841081995
+          },
+          "partially_visible": {
+            "n": 41,
+            "rmse": 1.3323754091887288,
+            "mean": 1.102781679963939,
+            "p95": 2.238300403965091,
+            "maximum": 3.2234166518843574,
+            "total": 41,
+            "valid": 41,
+            "valid_fraction": 1.0
+          },
+          "fully_outside": {
+            "n": 11,
+            "rmse": 6.309243031425392,
+            "mean": 6.172818429239133,
+            "p95": 7.427787615181511,
+            "maximum": 7.542633482038735,
+            "total": 11,
+            "valid": 11,
+            "valid_fraction": 1.0
+          },
+          "unknown": {
+            "n": 12,
+            "rmse": 3.9894543457829874,
+            "mean": 3.8830276489206366,
+            "p95": 5.128890783285164,
+            "maximum": 5.355576412845808,
+            "total": 12,
+            "valid": 12,
+            "valid_fraction": 1.0
+          }
+        },
+        "occlusion_windows": [
+          {
+            "start_s": 32.400999999999996,
+            "duration_s": 0.2,
+            "errors": {
+              "n": 10,
+              "rmse": 0.22156963544974845,
+              "mean": 0.21032916283799574,
+              "p95": 0.308712256546993,
+              "maximum": 0.3251874032212076
+            },
+            "valid_fraction": 1.0,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.07045707054322835
+          },
+          {
+            "start_s": 36.400999999999996,
+            "duration_s": 0.5,
+            "errors": {
+              "n": 24,
+              "rmse": 0.4024555934386286,
+              "mean": 0.3421376856720946,
+              "p95": 0.7130619410139085,
+              "maximum": 0.7482922056947132
+            },
+            "valid_fraction": 0.96,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.3903466032111877
+          },
+          {
+            "start_s": 41.400999999999996,
+            "duration_s": 1.0,
+            "errors": {
+              "n": 24,
+              "rmse": 0.4291064067330186,
+              "mean": 0.33041069354523794,
+              "p95": 0.8470709871402449,
+              "maximum": 0.9334847462986394
+            },
+            "valid_fraction": 0.48,
+            "first_return_accepted": true,
+            "first_return_error_deg": 0.9748470265345136
+          }
+        ],
+        "units": "degrees",
+        "source": "internal_bearing in camera_optical",
+        "note": "Native output ticks; nearest truth <=20ms; invalid outputs remain in denominators."
+      }
+    }
+  },
+  "occlusion_integrity": {
+    "total_messages": 7940,
+    "changed_bbox_messages": 41,
+    "unchanged_messages": 7899,
+    "headers_and_receipt_times_preserved": true,
+    "changes_only_clear_boxes_inside_requested_windows": true,
+    "windows": [
+      [
+        3.0,
+        0.2
+      ],
+      [
+        7.0,
+        0.5
+      ],
+      [
+        12.0,
+        1.0
+      ]
+    ]
+  },
+  "repeated_ros": {
+    "baseline": {
+      "repeats": 5,
+      "runs": [
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/v1_01",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/v1_02",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/v1_03",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/v1_04",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/v1_05"
+      ],
+      "groups": {
+        "all": {
+          "rmse": {
+            "median": 1.6825104383825529,
+            "minimum": 1.6730051857433819,
+            "maximum": 1.684721308209517
+          },
+          "p95": {
+            "median": 1.6807625463515325,
+            "minimum": 1.6670708914199421,
+            "maximum": 1.7074639358731674
+          },
+          "maximum": {
+            "median": 17.124557919993318,
+            "minimum": 17.11505997231995,
+            "maximum": 17.139128307400426
+          },
+          "valid_fraction": {
+            "median": 0.9903769045709703,
+            "minimum": 0.9903769045709703,
+            "maximum": 0.9903769045709703
+          },
+          "n": {
+            "median": 1235,
+            "minimum": 1235,
+            "maximum": 1235
+          },
+          "total": {
+            "median": 1247,
+            "minimum": 1247,
+            "maximum": 1247
+          }
+        },
+        "fully_visible": {
+          "rmse": {
+            "median": 0.535214042206366,
+            "minimum": 0.5336137320517216,
+            "maximum": 0.544594968277275
+          },
+          "p95": {
+            "median": 1.1241107378067399,
+            "minimum": 1.1163594433640485,
+            "maximum": 1.131671552544351
+          },
+          "maximum": {
+            "median": 4.276541336587524,
+            "minimum": 4.250935626509585,
+            "maximum": 4.2765939263728034
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 1183,
+            "minimum": 1183,
+            "maximum": 1183
+          },
+          "total": {
+            "median": 1183,
+            "minimum": 1183,
+            "maximum": 1183
+          }
+        },
+        "partially_visible": {
+          "rmse": {
+            "median": 4.310498100781893,
+            "minimum": 4.255257809157377,
+            "maximum": 4.322755667849609
+          },
+          "p95": {
+            "median": 8.675199693489082,
+            "minimum": 8.542647749116751,
+            "maximum": 8.689446073169144
+          },
+          "maximum": {
+            "median": 13.124091316837148,
+            "minimum": 13.02529191499151,
+            "maximum": 13.146207473938254
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 41,
+            "minimum": 41,
+            "maximum": 41
+          },
+          "total": {
+            "median": 41,
+            "minimum": 41,
+            "maximum": 41
+          }
+        },
+        "fully_outside": {
+          "rmse": {
+            "median": 13.631582791347043,
+            "minimum": 13.555658582242602,
+            "maximum": 13.676910378722946
+          },
+          "p95": {
+            "median": 13.631582791347043,
+            "minimum": 13.555658582242602,
+            "maximum": 13.676910378722946
+          },
+          "maximum": {
+            "median": 13.631582791347043,
+            "minimum": 13.555658582242602,
+            "maximum": 13.676910378722946
+          },
+          "valid_fraction": {
+            "median": 0.08333333333333333,
+            "minimum": 0.08333333333333333,
+            "maximum": 0.09090909090909091
+          },
+          "n": {
+            "median": 1,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "total": {
+            "median": 12,
+            "minimum": 11,
+            "maximum": 12
+          }
+        },
+        "unknown": {
+          "rmse": {
+            "median": 14.853436461245682,
+            "minimum": 14.807736050814722,
+            "maximum": 14.855019697470746
+          },
+          "p95": {
+            "median": 16.589472668661084,
+            "minimum": 16.582021807834327,
+            "maximum": 16.60458216310142
+          },
+          "maximum": {
+            "median": 17.124557919993318,
+            "minimum": 17.11505997231995,
+            "maximum": 17.139128307400426
+          },
+          "valid_fraction": {
+            "median": 0.9090909090909091,
+            "minimum": 0.8333333333333334,
+            "maximum": 0.9090909090909091
+          },
+          "n": {
+            "median": 10,
+            "minimum": 10,
+            "maximum": 10
+          },
+          "total": {
+            "median": 11,
+            "minimum": 11,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    "candidate": {
+      "repeats": 5,
+      "runs": [
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/c_01",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/c_02",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/c_03",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/c_04",
+        "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01/realtime/c_05"
+      ],
+      "groups": {
+        "all": {
+          "rmse": {
+            "median": 0.815630479712995,
+            "minimum": 0.8115212897073739,
+            "maximum": 0.817629488598998
+          },
+          "p95": {
+            "median": 0.8742235257653174,
+            "minimum": 0.8465628673891792,
+            "maximum": 0.8751852347991952
+          },
+          "maximum": {
+            "median": 7.651149753810569,
+            "minimum": 7.632149793818154,
+            "maximum": 7.654087709598695
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 1247,
+            "minimum": 1247,
+            "maximum": 1247
+          },
+          "total": {
+            "median": 1247,
+            "minimum": 1247,
+            "maximum": 1247
+          }
+        },
+        "fully_visible": {
+          "rmse": {
+            "median": 0.2947988192222088,
+            "minimum": 0.2935267888761489,
+            "maximum": 0.29630489590111686
+          },
+          "p95": {
+            "median": 0.6485463878858753,
+            "minimum": 0.6455141119769849,
+            "maximum": 0.6500364102722552
+          },
+          "maximum": {
+            "median": 2.174805032261174,
+            "minimum": 2.1713635896812598,
+            "maximum": 2.19542931544276
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 1183,
+            "minimum": 1183,
+            "maximum": 1183
+          },
+          "total": {
+            "median": 1183,
+            "minimum": 1183,
+            "maximum": 1183
+          }
+        },
+        "partially_visible": {
+          "rmse": {
+            "median": 1.3445970020906766,
+            "minimum": 1.3350893724552382,
+            "maximum": 1.3582653059688878
+          },
+          "p95": {
+            "median": 2.2740977885225893,
+            "minimum": 2.2711560156112416,
+            "maximum": 2.275722050099962
+          },
+          "maximum": {
+            "median": 3.2401827381901547,
+            "minimum": 3.1411861769972056,
+            "maximum": 3.2449355156347943
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 41,
+            "minimum": 41,
+            "maximum": 41
+          },
+          "total": {
+            "median": 41,
+            "minimum": 41,
+            "maximum": 41
+          }
+        },
+        "fully_outside": {
+          "rmse": {
+            "median": 6.348937545066798,
+            "minimum": 6.33992089548037,
+            "maximum": 6.394243665418337
+          },
+          "p95": {
+            "median": 7.529510166599663,
+            "minimum": 7.519232596035195,
+            "maximum": 7.531904418790379
+          },
+          "maximum": {
+            "median": 7.651149753810569,
+            "minimum": 7.632149793818154,
+            "maximum": 7.654087709598695
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 12,
+            "minimum": 11,
+            "maximum": 12
+          },
+          "total": {
+            "median": 12,
+            "minimum": 11,
+            "maximum": 12
+          }
+        },
+        "unknown": {
+          "rmse": {
+            "median": 3.9361978491122755,
+            "minimum": 3.929346194645479,
+            "maximum": 4.05682243735632
+          },
+          "p95": {
+            "median": 5.014520639646317,
+            "minimum": 5.007480443880725,
+            "maximum": 5.209038894773242
+          },
+          "maximum": {
+            "median": 5.040852392276924,
+            "minimum": 5.032260126066758,
+            "maximum": 5.436204019242024
+          },
+          "valid_fraction": {
+            "median": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "n": {
+            "median": 11,
+            "minimum": 11,
+            "maximum": 12
+          },
+          "total": {
+            "median": 11,
+            "minimum": 11,
+            "maximum": 12
+          }
+        }
+      }
+    },
+    "fully_visible_gate": {
+      "measurable": true,
+      "enough_repeats": true,
+      "rmse_ratio": 0.5508054646827469,
+      "p95_ratio": 0.5769417247550348,
+      "validity_difference": 0.0,
+      "passed": true
+    },
+    "note": "Medians across runs; fully-outside sample counts must be read with errors. No cross-trial tuning."
+  },
+  "provenance": {
+    "git_head": "8ef0ad1bac5d438afaf13c6ef246e191212246d2",
+    "working_tree": "pre-existing package split and NN independence changes are uncommitted",
+    "config_sha256": {
+      "v1": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+      "a": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+      "b": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+      "c": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af"
+    },
+    "source_sha256": {
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/attitude_history.h": "78161cdf02597fc997c618e51841ce23c791c57d952e670c6877aafb6e19a10a",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/bbox_filter_node.h": "eac33792d739a3c9443c05970958bf4d44624323729783520bedf6466ab6c52a",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/camera_model.h": "dd819188f4728a5e250a75e15419c6c27811279917c8f32fe4b97e97941823e3",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/filter_common.h": "c84c9abc65e2c64414a64989874abaf736b5a2ecb0320e5c960f112065d5f859",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/kinematics_history.h": "9c3cd045b1fa1966b596860e404aa5edf6295da56c706eebebcf7da5eb934d02",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/msc_filter.h": "1e31f188837bcaa04b4477324a9d98e68befb83c26f465b6303901f26209492a",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/offline_replay.h": "c9886384c80eef5c02cea44bb53ad93b70215b25bb6688135c68fa45b721e116",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/process_params.h": "4448e32cd08d21c744a327fd8e5855f245f72e3bfd855189536782ffc54b4814",
+      "src/dc_mscekf_offline_v1/include/dc_mscekf_offline_v1/sphere_edge_model.h": "378af50c28f788ca1f57d94bbdd3e9a453ac1656af59015e1d6b8fe145bcc381",
+      "src/dc_mscekf_offline_v1/src/filter/camera_model.cpp": "617d73f702dcdeb3d1af3f229037b6c8b85a8730e923594b750e26f919a5e47f",
+      "src/dc_mscekf_offline_v1/src/filter/msc_filter.cpp": "8ebcde8371c454650c7cbebf5f09faa9b2fe4d81ce99bb44c19acec80761b7dd",
+      "src/dc_mscekf_offline_v1/src/filter/sphere_edge_model.cpp": "fd83b65c7a93c022ebcfb2679660e1d31d246238e2fc86890850fb5008494cfc",
+      "src/dc_mscekf_offline_v1/src/node/bbox_filter_node.cpp": "2b9157a6467ceae7949350a4dffb28a68e72096c17bac3b249b6738b27779461",
+      "src/dc_mscekf_offline_v1/src/node/main.cpp": "c8b7d2228e78329876062c638641f130fb5881b32d08d4fa85722f5d98b7619a",
+      "src/dc_mscekf_offline_v1/src/node/offline_replay.cpp": "d084f391cbbd48727d2338a98e44b3bd6ea00a74a059609c08d2d7bf8dd671ed",
+      "src/dc_mscekf_offline_v1/src/node/replay_main.cpp": "1f1375b79fe8015f4e75c0bc5f4ed8753f04407f0a1a3f93ae9879644b1a10c9",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/attitude_history.h": "8772aaf645b954f38f98c0ba975146c9c321bf2e28eec43929bb578fa0b5dd11",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/bbox_filter_node.h": "a93f2f1daf23cc6489d1cbbcad73a1a41d31adf465b09f70cafcfd0697b0368e",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/camera_model.h": "0d92691906327d596323c8c4e77cb2b1c69aaaf0a9606972c348259770aef0df",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/filter_common.h": "68b94c2d1023de6a1368317e1925a3aee80cc8808867dd22bf4113b4b39a0a35",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/log_size_filter.h": "dac676e1b991f52040f579d9400876744d54371c7285aa4bdfa98fb211d183f5",
+      "src/dc_s2ekf_offline_v1/include/dc_s2ekf_offline_v1/s2_filter.h": "e704430901d12c8c149565066157e7a904bbcee398f6d690a81a4dee3c22caba",
+      "src/dc_s2ekf_offline_v1/src/filter/camera_model.cpp": "0d0128be363ba402f1cb48d20bb791c755163dae13cac3ff1a4f26e936d733a1",
+      "src/dc_s2ekf_offline_v1/src/filter/log_size_filter.cpp": "6e36f315c40750c8032c1d90c04e0e3ff524bbc3005bcb1d26708fab30faafa6",
+      "src/dc_s2ekf_offline_v1/src/filter/s2_filter.cpp": "a68d3f50c12b59cb842cceab9663135ad540745a4e90bd441ba02d4435c4179f",
+      "src/dc_s2ekf_offline_v1/src/node/bbox_filter_node.cpp": "5693aca3ad13290d7cec4e43a50a91cd63b10197127cf2232089f2790ede454a",
+      "src/dc_s2ekf_offline_v1/src/node/offline_replay.cpp": "4696edf2cd38cb65cb77b5fb3a151cc224e53786406018ffa6e86530c415eb42",
+      "src/dc_mscekf_offline_v1/scripts/replay_evaluate.py": "ca9f8e4580c2f0e598bd893628420273a949aaef81c96d552ddf7b3a13294004",
+      "src/dc_mscekf_offline_v1/scripts/summarize_regression.py": "4461821848bbd22c59b45baa10fad3eff4f138ee4b80c0843f9eb2ad39852ac0",
+      "_scripts/offline_filter/python/export_result.py": "5b8d2008c35731b52138bd6cec384a3ae562b035257e9ceac91eff25ea6fc4b6",
+      "_scripts/offline_filter/python/internal_metrics.py": "0ab8ba78ddba0581d0e08e2ad0e38301b339cd00f59fae2173ca18b630dcc891",
+      "_scripts/data_collect/python/visibility_metrics.py": "975c261c3187046b3dc7f701585fba368c97bab88e9247ad4ee8ef8ccee2dbd6"
+    },
+    "binary_sha256": {
+      "devel/lib/dc_mscekf_offline_v1/dc_mscekf_offline_v1_node": "85668d0067a7ae9e3e92b0f627611e7441573c2096d14ecd308085b615f25604",
+      "devel/lib/dc_mscekf_offline_v1/dc_mscekf_offline_v1_replay": "6f64f20b834329ae7710e9176f3b7558b1e369003d6cca2140913f0089b45cea",
+      "devel/lib/dc_s2ekf_offline_v1/bbox_s2_delay_ekf_offline_v1_node": "6011d93e717a5872c69c97c19e2e0b2c7e1ce85e11eb55a06c0bd3c764764de8",
+      "devel/lib/dc_s2ekf_offline_v1/dcs2_offline_v1_replay": "394e3992472b9df17290d4e288ebb3697d726c7e67bd18e9bc52e4bcf865891e",
+      "devel/lib/libdc_mscekf_core_v1.so": "baace47fbf605d3cee512029517deed47c7071806b42c7c5598cbda6b20d61be",
+      "devel/lib/libdc_mscekf_node_v1.so": "c7e056a66d0a47269018df8aff270ade31d3f22a3463ce4b4d5c72901f5a50cb"
+    },
+    "truth_sha256": {
+      "single_trial_2026-12-01-08-36-48_dataset": {
+        "los_gazebo.json": "0aa67b5cb507c20cda3133ebf1ea3dc81ccb1f48c79fd4f5769589fd03bba858",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "metadata.json": "325d8e903b5ab206cca354a8eb5562501685d5e490359fd68782e50eeb1190d8"
+      },
+      "single_trial_2026-12-01-07-13-08_dataset": {
+        "los_gazebo.json": "fad601a7454222aac6b1f2d949ba18d42817f5a3fc06c3daf126bb8e91283c1e",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "metadata.json": "bbda85ece6dc0dd2be225eaad26933abbeb86079443b8e081c1078ef584374e2"
+      },
+      "single_trial_2026-11-30-07-25-55_dataset": {
+        "los_gazebo.json": "8fe13ddb4c633e61847f1ced1da9b3fd360a4dc942d8bd3e53ca303bfabe6ca5",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "metadata.json": "bc936bcde0931f111bd8b71a7823a6d7f7d43753f74105b3b9713cffdc5c7fee"
+      }
+    },
+    "artifacts": {
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/v1": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "d9c495a67b67e025c02c31c8e5e14ea84794b578bc935d3b6a83493a1481a480",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "9bce07d9500e099ee7136de0982c1fabd59409d3cc1164ec4c5be67f696f997e"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/a": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "b62b7130c44baca8e9da8a2d6c696f94c78df5583f88dfa6565d4500f778459f",
+        "config.yaml": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "690e93f04df785e1b21a12f975727e630d0ec5b26427db326c9c5ac627177c85"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/b": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "37a175cfce5b06ed5352602d34320bee48ea52ebcc953029d75a6814624cf871",
+        "config.yaml": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "b0d570ea31e59b24d3f27b7c22c2ded88cebe94fe5b7b40b555de365b3fe3e1d"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-08-36-48_dataset/c": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "de377b54aba9e7d6a63a73c3682387facf807650b554660f1bfab00294b44014",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "7cb4d0dea1d873b5293ad4dabb7eef850c31e85b12b77545084235e8473f8fee"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/v1": {
+        "input.bag": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "result.bag": "0884e7f273639315efa8cea71682d50bf1cd305207a104bc877e645bdf386009",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "86e5d2787f2cbd7ea164c0392b5ed2ef1dbd893c3363081b234728dfa23a1125"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/a": {
+        "input.bag": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "result.bag": "19a50d32a32430688b6d804e7c86269e7a7745cb948572d10337e4a08d981533",
+        "config.yaml": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "763c6e9c7ab1e7de1984269be0cb773d91d2786a8faef4de71c5ffa96cf642a9"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/b": {
+        "input.bag": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "result.bag": "1f879ce49adac34787ad8b018c9d14907d568d7255aa1e111baaf0980183a580",
+        "config.yaml": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "1d2fcac8ab281d4e382c85b98c3a80321e6cdee8ffa3def318c61a6a2bc3c065"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-12-01-07-13-08_dataset/c": {
+        "input.bag": "a0e27c86340111d183ff606f38a0dbf2f93e624fbd6ad617d4902885f3b71757",
+        "result.bag": "ccff18dd09b0c9a381a6fb1a9d5dd4f0f7df40debb2dfcefa20c32ae8203bc7d",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "b1bca8c0f54dc74caaa4a9e454a32a2388947eed09b810b63919a4a8f2a7e31e"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/v1": {
+        "input.bag": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "result.bag": "6f352d725beacccf43ecadbdc9371dce072e107e9723f7f5b562b9c6706c0e7a",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "cd3c0975fdd03c4157a18db47004d93159aae9883dadf45a1fb67100c5c255a9"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/a": {
+        "input.bag": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "result.bag": "02f4a7a9f72cf04b2170c2b7bf17b4fd9dc9d3291771a3fe27a8daa25d89129c",
+        "config.yaml": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "815a66965d4c0c43579b4ef4c64ed8fe8b82471b01a7c2b1039f4bf69ea7c725"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/b": {
+        "input.bag": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "result.bag": "7ab53c0a100c212a8f1b9614c76cc95ef98963de0d78876c8750111ef3034003",
+        "config.yaml": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "8b1ccabe2db47e81a570d3377568f3d9811ab1e081c7232b32b06ab54b37b6ff"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/deterministic/single_trial_2026-11-30-07-25-55_dataset/c": {
+        "input.bag": "a989bd522cff9d1f81b9c549775272cb5d6fd46a20b8dfc4c4995769cd6186a9",
+        "result.bag": "f48f9fb85ef724e3beb98b6b02e11e96085e526eec55714f10c2b19096c33010",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "1083b3255b0ac33f15e9776c58fb4fe805589401fce931b414b4434406d62c2b"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/occlusions/v1": {
+        "input.bag": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+        "result.bag": "52c09c4d06331ccdf2620b3ce370f1fb2b2fccf2dae5f39cb51ac538106ca6b8",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "a9e683a2892fc7eda7cf716c218ba31aaac11952471807b603ffc26eb9c29259"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/occlusions/a": {
+        "input.bag": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+        "result.bag": "14731ed561fe6a83b24b50371408f61b68e0efc1b368b38c08a0c364a7285d18",
+        "config.yaml": "59333c43f601b29d11f5ef34a5db7fd0d6857cebb88ce30498522b149465c93f",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "20798789613d59573a402d70f60483bde86bf421aa4d9537bab8a95588b55381"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/occlusions/b": {
+        "input.bag": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+        "result.bag": "db63eb08aa69e07710466d1bebfa577f2fa47273c3fd481a72d90fad88f726b1",
+        "config.yaml": "7c3c17f14e27ec8e4a8144ea95198867285044b740ce87fbf5b7b5841e8b1a39",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "2cf6d92c9949f8fdb2d436b3f591691f46bf8128b6de8dbbbee6f3327dad5abf"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/occlusions/c": {
+        "input.bag": "38a9eb6b4412b91c01d3802884d2c2d182ae89a47a80bd57e4c754ede2cdddad",
+        "result.bag": "8ba6fcfce10388a14886726e54ae30a8461d317842ff4b4b7004144259e13149",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "fa170d0682d203cda3466ef1de576cec4ace8e222b15bbc77190502d0a55f862"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/v1_01": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "cb29d39787da450854d52af5e4e793b7fe01327a1a0a5f1d4c27f09aff7dc319",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "e5049aca390d49c532885bba1d263172b64a670faa1eaf654dcd5ada00cde0d6"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/v1_02": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "2cad33e0f104e7d4076e3c5f2e7dc1fee3cc7f7670b1beb14cc84641cbc3580e",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "ddd83cc46fdb7bf5a7edad283a0a49f8ad25bd3b30cad094c414f399c3e6d2db"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/v1_03": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "4dbf8aeaa63934ace7c29ab7c045d58c024c13d169ac91619de1fca5260b0efd",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "e28e0e688d81669f760f184f4d6ecd4de3db62531957a386b94e386226256edc"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/v1_04": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "af81a4c016733ded544afb3344e89ba2c542b17a9bb5f3b7ec8f7c3502a70de9",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "1ae00a58d7f0f0c097a2f888e8053d92693824baf7d27c30bcbc91209fe9e879"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/v1_05": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "6efabfefff91d30efdd2a3c95a6d311e1a1ce98249a58a2546a04a548c995999",
+        "config.yaml": "cc65e8eaa2a3efd57d1af86f815a1c2de8a287d8526798aa3d9e874a15d94af8",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "1b279a31d46d4cb6bc50b38159eee5542fcd1d6864e108fa988e578a27235938"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/c_01": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "75ee3cc80cbc4657abf90e6c3058e605f60a9fb0f39a3158a6e825fd88350b49",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "caa2900027f7a68e96b7d072196ace356c38f0052bf2dbc118370978bd6cccae"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/c_02": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "20d63f46011173681826e4a7ab998dd0dfd732ab90ede54dbfbb18202c7f4c46",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "ea5bc5c627c889241c2e28bcb4671fd6fe808b04fd447e3cc77b36ff7d7f1909"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/c_03": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "cd555dfd3d62905c4aa156cfbee885f663360cc15d56cca30dba701c149087c0",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "09b7db7749bc8a9ca6db4b926bc6fbf6586555c421f4ddcb20930037620bfd0d"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/c_04": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "1544744d52a6b80cd96ae572a124cec5998ab6900bf533b6f30e4eaa4e184136",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "5896063f470d4f21a5764d92ece28fd5a186115d4fd3a62df64a7164e62665e5"
+      },
+      "results/msc_stage_c_evaluation_20261206_01/realtime/c_05": {
+        "input.bag": "d7a73f5abbfefae3a508c60155ddacbab7eedd5883b4585063c47c6724bc1b6e",
+        "result.bag": "237d6695e73c0843c7e98baf087c24d4a09e6af05295d915db36dc56e00cebad",
+        "config.yaml": "3b83e78fafcf4ddcb47ceb0f44dea38ae261e71a75c85f784bdcef7f59ceb6af",
+        "camera.yaml": "1d3102af740448f9b6534f23ec676f78b859f8f3d9858341601d3874ea203fa9",
+        "internal_metrics.json": "d7f2e429a5ec67bcca65ad16d2733883f1288f614bc305e9974ff51e1e29daaa"
+      }
+    }
+  },
+  "artifact_root": "/home/holy/LosDreamer/results/msc_stage_c_evaluation_20261206_01"
+}

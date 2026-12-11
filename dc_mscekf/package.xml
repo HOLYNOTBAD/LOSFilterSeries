@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>dc_mscekf</name>
+  <version>0.0.1</version>
+  <description>DC-MSCEKF (MSC Stage C): world-frame modified-spherical-coordinate sphere-edge EKF with censored bbox observations, ownship acceleration and delay compensation.</description>
+
+  <maintainer email="lincolnliu@todo.todo">lincolnliu</maintainer>
+  <license>GPL-3.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>eigen</depend>
+  <depend>boost</depend>
+  <depend>geometry_msgs</depend>
+  <depend>roscpp</depend>
+  <depend>rostime</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>swarm_msgs</depend>
+
+  <exec_depend>camera_driver</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>tf</exec_depend>
+
+  <test_depend>gtest</test_depend>
+
+  <export>
+  </export>
+</package>
