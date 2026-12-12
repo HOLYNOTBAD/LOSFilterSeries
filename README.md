@@ -20,8 +20,15 @@ LOSFilterSeries/
 ├── README.md
 └── src/
     ├── dc_s2ekf/
-    └── dc_mscekf/
+    ├── dc_mscekf/
+    └── detection_common/
+        ├── camera_driver/
+        ├── target_detection_yolo/
+        ├── yolo/
+        └── swarm_msgs/
 ```
+
+`detection_common` 负责相机图像、YOLO 检测和检测框消息；滤波包消费其输出。
 
 各功能包内部按以下目录组织：
 
@@ -30,6 +37,7 @@ LOSFilterSeries/
 - `config/`、`launch/`：参数配置与节点入口。
 - `scripts/`：数据检查与评估工具。
 - `src/dc_mscekf/test/`：几何模型、状态传播与传感器历史的测试。
+- `src/detection_common/README.md`：相机、检测器和消息包的运行说明。
 
 ## 使用范围
 
