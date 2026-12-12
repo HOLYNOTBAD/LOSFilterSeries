@@ -4,6 +4,13 @@ project(target_detection_yolo)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(YOLO_BACKEND "TENSORRT" CACHE STRING "Detection backend: TENSORRT or RKNN")
+if(YOLO_BACKEND STREQUAL "RKNN")
+  add_definitions(-DYOLO_USE_RKNN)
+elseif(NOT YOLO_BACKEND STREQUAL "TENSORRT")
+  message(FATAL_ERROR "YOLO_BACKEND must be TENSORRT or RKNN")
+endif()
+
 find_package(catkin REQUIRED COMPONENTS
   cv_bridge
   image_transport
@@ -14,13 +21,14 @@ find_package(catkin REQUIRED COMPONENTS
   std_srvs
   swarm_msgs
   yolo
+  yolo_rknn
 )
 find_package(OpenCV 4.2 REQUIRED)
 
 catkin_package(
   INCLUDE_DIRS include
   LIBRARIES detection_fsm
-  CATKIN_DEPENDS cv_bridge image_transport nav_msgs roscpp sensor_msgs std_msgs std_srvs swarm_msgs yolo
+  CATKIN_DEPENDS cv_bridge image_transport nav_msgs roscpp sensor_msgs std_msgs std_srvs swarm_msgs yolo yolo_rknn
   DEPENDS OpenCV
 )
 

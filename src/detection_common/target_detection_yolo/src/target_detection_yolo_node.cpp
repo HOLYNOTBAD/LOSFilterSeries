@@ -7,7 +7,13 @@
 #include <swarm_msgs/BoundingBox.h>
 #include <swarm_msgs/BoundingBoxSequence.h>
 #include <swarm_msgs/BoundingBoxes.h>
+#ifdef YOLO_USE_RKNN
+#include <yolo_rknn/yolo_detector.h>
+namespace detector_backend = yolo_rknn;
+#else
 #include <yolo/yolo_detector.h>
+namespace detector_backend = yolo;
+#endif
 
 #include <algorithm>
 #include <cmath>
@@ -32,8 +38,7 @@ namespace {
 // ============================================================================
 // 1. YOLO Detector Adapter（YOLO 检测器适配器）
 // ============================================================================
-// 将 yolo 包提供的检测器适配为本模块统一的 Detector 接口。三个检测策略
-// 共享同一个适配器实例，从而只加载一份 TensorRT engine 和 CUDA 运行资源。
+// 将所选后端适配为统一的 Detector 接口；三个策略共享一份模型及运行资源。
 class YoloDetectorAdapter final : public Detector {
  public:
   // 创建底层 YOLO 检测器，并设置推理阶段使用的置信度及 NMS 阈值。
@@ -41,13 +46,13 @@ class YoloDetectorAdapter final : public Detector {
                       float nms_threshold)
       : detector_(engine_file, confidence_threshold, nms_threshold) {}
 
-  // 执行推理，并将 yolo::DetectionBox 转换为策略层使用的 DetectionBox。
+  // 执行推理，并将后端检测框转换为策略层使用的 DetectionBox。
   // 底层检测器返回的坐标已经对应传入图像，而不是网络 letterbox 坐标。
   std::vector<DetectionBox> detect(const cv::Mat& image) override {
-    const std::vector<yolo::DetectionBox> yolo_boxes = detector_.detect(image);
+    const std::vector<detector_backend::DetectionBox> yolo_boxes = detector_.detect(image);
     std::vector<DetectionBox> boxes;
     boxes.reserve(yolo_boxes.size());
-    for (const yolo::DetectionBox& source : yolo_boxes) {
+    for (const detector_backend::DetectionBox& source : yolo_boxes) {
       DetectionBox destination;
       destination.rect = source.rect;
       destination.confidence = source.confidence;
@@ -60,7 +65,7 @@ class YoloDetectorAdapter final : public Detector {
   const char* platformName() const { return detector_.platformName(); }
 
  private:
-  yolo::YoloDetector detector_;
+  detector_backend::YoloDetector detector_;
 };
 
 }  // namespace
@@ -91,6 +96,8 @@ class TargetDetectionNode {
     double detector_confidence = 0.30;
     double detector_nms = 0.30;
     private_nh_.param<std::string>("engine_file", engine_file, "");
+    // 保留 engine_file 兼容旧 launch；通用 model_file 显式指定时优先。
+    private_nh_.param<std::string>("model_file", engine_file, engine_file);
     private_nh_.param<std::string>("input_image_topic", input_image_topic,
                                    input_image_topic);
     private_nh_.param<std::string>("output_bbox_topic", output_bbox_topic,

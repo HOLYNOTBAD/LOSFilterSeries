@@ -52,7 +52,7 @@ struct TargetAssociationConfig {
   }
 };
 
-// YOLO/TensorRT 的最小共享接口。实现类只加载一份 engine；返回框的坐标
+// YOLO 检测后端的最小共享接口。实现类只加载一份模型；返回框的坐标
 // 必须对应传入 image，而不是网络 letterbox 输入坐标。
 class Detector {
  public:

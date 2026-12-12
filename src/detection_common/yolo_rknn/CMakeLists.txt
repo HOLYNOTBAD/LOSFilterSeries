@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(yolo_rknn)
+set(YOLO_BACKEND "TENSORRT" CACHE STRING "Detection backend: TENSORRT or RKNN")
+set_property(CACHE YOLO_BACKEND PROPERTY STRINGS TENSORRT RKNN)
+find_package(catkin REQUIRED)
+if(YOLO_BACKEND STREQUAL "TENSORRT")
+  # 未选择的后端仅导出空 catkin 包，不查找其硬件 SDK。
+  catkin_package()
+  return()
+elseif(NOT YOLO_BACKEND STREQUAL "RKNN")
+  message(FATAL_ERROR "YOLO_BACKEND must be TENSORRT or RKNN")
+endif()
+
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(OpenCV 4 REQUIRED COMPONENTS core imgproc imgcodecs)
+find_package(Threads REQUIRED)
+set(RKNN_ROOT "" CACHE PATH "RKNN runtime prefix containing include/ and lib/")
+find_path(RKNN_INCLUDE_DIR rknn_api.h HINTS ${RKNN_ROOT}/include)
+find_library(RKNN_LIBRARY NAMES rknnrt HINTS ${RKNN_ROOT}/lib ${RKNN_ROOT}/lib64)
+if(NOT RKNN_INCLUDE_DIR OR NOT RKNN_LIBRARY)
+  message(FATAL_ERROR "Install RKNN Runtime and set RKNN_ROOT or RKNN_INCLUDE_DIR/RKNN_LIBRARY")
+endif()
+catkin_package(INCLUDE_DIRS include LIBRARIES yolo_rknn_detector DEPENDS OpenCV)
+add_library(yolo_rknn_detector src/yolo_detector.cpp src/postprocess.cpp)
+target_include_directories(yolo_rknn_detector PUBLIC include ${OpenCV_INCLUDE_DIRS}
+  PRIVATE ${RKNN_INCLUDE_DIR})
+target_link_libraries(yolo_rknn_detector ${OpenCV_LIBRARIES} ${RKNN_LIBRARY} ${CMAKE_THREAD_LIBS_INIT})
+add_executable(yolo_rknn_image tools/detect_image.cpp)
+target_link_libraries(yolo_rknn_image yolo_rknn_detector)
+install(TARGETS yolo_rknn_detector yolo_rknn_image
+  ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+  LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+install(DIRECTORY include/${PROJECT_NAME}/ DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+install(DIRECTORY tools/ DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/tools
+  FILES_MATCHING PATTERN "*.py" PATTERN "*.txt")
+install(DIRECTORY models/ DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/models)
+if(CATKIN_ENABLE_TESTING)
+  catkin_add_gtest(yolo_rknn_runtime_test test/runtime_test.cpp test/runtime_mock.cpp
+    src/yolo_detector.cpp src/postprocess.cpp)
+  if(TARGET yolo_rknn_runtime_test)
+    target_include_directories(yolo_rknn_runtime_test PRIVATE include src
+      ${RKNN_INCLUDE_DIR} ${OpenCV_INCLUDE_DIRS})
+    target_link_libraries(yolo_rknn_runtime_test gtest_main ${OpenCV_LIBRARIES} ${CMAKE_THREAD_LIBS_INIT})
+  endif()
+  catkin_add_gtest(yolo_rknn_postprocess_test test/postprocess_test.cpp src/postprocess.cpp)
+  if(TARGET yolo_rknn_postprocess_test)
+    target_include_directories(yolo_rknn_postprocess_test PRIVATE include src ${OpenCV_INCLUDE_DIRS})
+    target_link_libraries(yolo_rknn_postprocess_test gtest_main ${OpenCV_LIBRARIES})
+  endif()
+endif()

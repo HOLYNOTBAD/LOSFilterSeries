@@ -2,7 +2,7 @@
 <package format="2">
   <name>target_detection_yolo</name>
   <version>0.0.0</version>
-  <description>YOLO/TensorRT scale-adaptive target detection for UAV tracking.</description>
+  <description>Scale-adaptive visual detection using TensorRT or RKNN.</description>
 
   <maintainer email="holy@todo.todo">holy</maintainer>
   <license>TODO</license>
@@ -17,6 +17,7 @@
   <depend>std_srvs</depend>
   <depend>swarm_msgs</depend>
   <depend>yolo</depend>
+  <depend>yolo_rknn</depend>
   <build_depend>libopencv-dev</build_depend>
   <build_export_depend>libopencv-dev</build_export_depend>
   <exec_depend>libopencv-dev</exec_depend>

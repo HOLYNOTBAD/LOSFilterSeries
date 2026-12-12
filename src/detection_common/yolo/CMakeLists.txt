@@ -1,6 +1,17 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(yolo)
 
+set(YOLO_BACKEND "TENSORRT" CACHE STRING "Detection backend: TENSORRT or RKNN")
+set_property(CACHE YOLO_BACKEND PROPERTY STRINGS TENSORRT RKNN)
+if(YOLO_BACKEND STREQUAL "RKNN")
+  # RK3588 构建仍保留包索引，但不配置 CUDA 或 TensorRT。
+  find_package(catkin REQUIRED)
+  catkin_package()
+  return()
+elseif(NOT YOLO_BACKEND STREQUAL "TENSORRT")
+  message(FATAL_ERROR "YOLO_BACKEND must be TENSORRT or RKNN")
+endif()
+
 add_definitions(-DAPI_EXPORTS)
 option(CUDA_USE_STATIC_CUDA_RUNTIME OFF)
 set(CMAKE_CXX_STANDARD 14)

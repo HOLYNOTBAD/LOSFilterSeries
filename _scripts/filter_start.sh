@@ -11,6 +11,8 @@ PID_FILE="$SCRIPT_DIR/.filter.pids"
 ROS_SETUP="/opt/ros/noetic/setup.bash"
 CAMERA_PARAM_FILE="$WORKSPACE_DIR/src/detection_common/camera_driver/config/camera/camera_params_usb_imx577_30degree.yaml"
 ENGINE_FILE="$WORKSPACE_DIR/src/detection_common/yolo/weights/balloon_640x480_orinnx.engine"
+# RK3588：改为 target_detection_yolo_rknn.launch，并将 ENGINE_FILE 指向 .rknn。
+DETECTION_LAUNCH="target_detection_yolo_real.launch"
 FILTER_CONFIG="$WORKSPACE_DIR/src/dc_s2ekf/config/bbox_filter.yaml"
 IMU_TOPIC="/mavros/imu/data"
 POSE_TOPIC="/mavros/local_position/pose"
@@ -31,7 +33,7 @@ start roscore
 roslaunch --wait camera_driver load_camera_param.launch \
   camera_param_file:="$CAMERA_PARAM_FILE"
 start roslaunch --wait camera_driver parallel_mjpeg_camera.launch
-start roslaunch --wait target_detection_yolo target_detection_yolo_real.launch \
+start roslaunch --wait target_detection_yolo "$DETECTION_LAUNCH" \
   engine_file:="$ENGINE_FILE" output_bbox_topic:=/tracker/bbox_raw
 start roslaunch --wait dc_s2ekf bbox_s2_delay_ekf.launch \
   config_file:="$FILTER_CONFIG" input_topic:=/tracker/bbox_raw \

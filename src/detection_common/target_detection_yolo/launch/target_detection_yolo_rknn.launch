@@ -1,0 +1,12 @@
+<launch>
+  <arg name="engine_file" default="$(find yolo_rknn)/models/best_640x480.rknn"/>
+  <arg name="model_file" default="$(arg engine_file)"/>
+  <arg name="input_image_topic" default="/camera/image_raw"/>
+  <arg name="output_bbox_topic" default="/tracker/bbox_raw"/>
+  <include file="$(find target_detection_yolo)/launch/target_detection_yolo_common.launch">
+    <arg name="engine_file" value="$(arg model_file)"/>
+    <arg name="input_image_topic" value="$(arg input_image_topic)"/>
+    <arg name="output_bbox_topic" value="$(arg output_bbox_topic)"/>
+    <arg name="debug_image_rate_hz" value="30.0"/>
+  </include>
+</launch>

@@ -18,6 +18,7 @@
 ```text
 LOSFilterSeries/
 ├── README.md
+├── _scripts/                     # filter_start.sh / kill.sh
 └── src/
     ├── dc_s2ekf/
     ├── dc_mscekf/
@@ -25,10 +26,15 @@ LOSFilterSeries/
         ├── camera_driver/
         ├── target_detection_yolo/
         ├── yolo/
+        ├── yolo_rknn/
         └── swarm_msgs/
 ```
 
 `detection_common` 负责相机图像、YOLO 检测和检测框消息；滤波包消费其输出。
+
+NVIDIA 平台使用 `yolo`；RK3588 使用 [yolo_rknn](src/detection_common/yolo_rknn/README.md)。
+通过构建参数 `-DYOLO_BACKEND=TENSORRT`（默认）或 `-DYOLO_BACKEND=RKNN` 选择后端，
+检测节点、话题和滤波接口保持一致。未选择的后端不查找 CUDA/TensorRT 或 RKNN SDK。
 
 各功能包内部按以下目录组织：
 
