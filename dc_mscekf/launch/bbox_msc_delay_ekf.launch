@@ -1,0 +1,26 @@
+<launch>
+  <!-- 用 rosbag play 的 clock 选项做离线回放时，设 use_sim_time:=true。 -->
+  <arg name="use_sim_time" default="false" />
+  <arg name="load_camera_params" default="true" />
+  <arg name="camera_param_file" default="$(find camera_driver)/config/camera/camera_params_usb_imx577_30degree.yaml" />
+  <arg name="config_file" default="$(find dc_mscekf)/config/msc_stage_c.yaml" />
+  <arg name="input_topic" default="/tracker/bbox_raw" />
+  <arg name="output_topic" default="/offline/dc_s2ekf/bbox" />
+  <arg name="output_rate_hz" default="50.0" />
+  <arg name="pose_topic" default="/mavros/local_position/pose" />
+  <arg name="imu_topic" default="/mavros/imu/data" />
+
+  <param name="use_sim_time" value="$(arg use_sim_time)" />
+  <include if="$(arg load_camera_params)" file="$(find camera_driver)/launch/load_camera_param.launch">
+    <arg name="camera_param_file" value="$(arg camera_param_file)" />
+  </include>
+
+  <node name="dc_mscekf" pkg="dc_mscekf" type="bbox_msc_delay_ekf_node" output="screen">
+    <rosparam command="load" file="$(arg config_file)" />
+    <param name="input_topic" value="$(arg input_topic)" />
+    <param name="output_topic" value="$(arg output_topic)" />
+    <param name="output_rate_hz" value="$(arg output_rate_hz)" />
+    <param name="pose_topic" value="$(arg pose_topic)" />
+    <param name="imu_topic" value="$(arg imu_topic)" />
+  </node>
+</launch>
